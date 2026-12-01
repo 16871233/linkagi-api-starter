@@ -199,6 +199,10 @@ curl -i 'https://api.linktoagi.com/v1beta/models/gemini-3.1-pro:generateContent'
 | `429` | 并发、频率与分组限流 |
 | `5xx` / timeout | 短请求是否可用、实时号池状态、系统公告与使用日志 |
 
+## 使用日志与检测报告
+
+[查看完整截图与报告来源](https://16871233.github.io/linkagi-api-starter/reports.html)：2026-11-30 的 100 条连续使用记录、模真真 9 份报告总览及 4 份 Pro / Pro+ 完整报告。图片保留检测提示，并标明检测分组与时间。
+
 ## 价格与调用记录
 
 在[实时模型广场](https://api.linktoagi.com/pricing)查看分组价格，在控制台核对每次调用的用量和扣费。接入自己的项目时，先跑一条短请求，再测试需要的工具调用、流式输出或长上下文功能。

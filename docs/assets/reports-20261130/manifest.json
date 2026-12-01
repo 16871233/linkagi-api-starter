@@ -1,0 +1,56 @@
+[
+  {
+    "file": "usage.png",
+    "source_file": "LinkAGI-使用日志长图-20261130.png",
+    "sha256": "3e30b32ac2088d3d1ef9da68a376679ca38b056b0f90f2186d61b2139197fe62",
+    "size": [
+      2990,
+      12606
+    ]
+  },
+  {
+    "file": "overview.png",
+    "source_file": "01-模真真-9份报告总览.png",
+    "sha256": "228b87754bff423f92a63cb8bf3d7203388e13e2bbb0938e882eaeec447b230f",
+    "size": [
+      2140,
+      2575
+    ]
+  },
+  {
+    "file": "sol-proplus-0128.png",
+    "source_file": "02-GPT-6.2-Sol-ProPlus-0128.png",
+    "sha256": "69a3fe2f331312cc4dde8e6a6c7bf644072bbef53b163da2ecd687f8d0960e50",
+    "size": [
+      1392,
+      3774
+    ]
+  },
+  {
+    "file": "sol-proplus-0120.png",
+    "source_file": "03-GPT-6.2-Sol-ProPlus-0120.png",
+    "sha256": "5de9014ed9aa5ec29530cc19796372d5b6047fb1c70307fc4f50811ad9764837",
+    "size": [
+      1392,
+      3787
+    ]
+  },
+  {
+    "file": "astra62-pro-0114.png",
+    "source_file": "04-GPT-6.2-Astra-Pro-0114.png",
+    "sha256": "fad81c98ebdee65f845b7cef82e835f7f3556cb7b357d0b4ff4feef57970351c",
+    "size": [
+      1392,
+      3711
+    ]
+  },
+  {
+    "file": "astra6-pro-0102.png",
+    "source_file": "05-GPT-6-Astra-Pro-0102.png",
+    "sha256": "6003bb3bec60b5d328243a7d4a9e5e3bfade17494b3dbae72fb9263614e76324",
+    "size": [
+      1392,
+      3904
+    ]
+  }
+]
