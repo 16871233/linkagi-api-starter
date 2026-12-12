@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#266b61">
+<link rel="icon" href="data:,">
+<title>带薪摸鱼小票机</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#282b27;--green:#266b61;--red:#c7382b;--paper:#fffdf3;--mono:'SFMono-Regular',Consolas,'Liberation Mono','Courier New',monospace;--sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+body{margin:0;min-height:100vh;min-height:100svh;color:var(--ink);font-family:var(--sans);background-color:#286b61;background-image:linear-gradient(90deg,#ffffff09 1px,transparent 1px),linear-gradient(#ffffff09 1px,transparent 1px),radial-gradient(ellipse at 50% 23%,#408777 0%,transparent 72%);background-size:24px 24px,24px 24px,100% 100%;background-attachment:fixed}
+button,input,select{font:inherit;color:inherit;letter-spacing:0}button,select{cursor:pointer}button{border:0;background:none;touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e79d39;outline-offset:3px}button:active{transform:translateY(2px)}[hidden]{display:none!important}svg{display:block;flex-shrink:0}h1,p{margin:0}input{min-width:0;border:0;border-radius:0;background:transparent;font-family:var(--mono);font-variant-numeric:tabular-nums;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+main{width:min(100% - 28px,410px);margin:auto;padding:clamp(22px,5vh,58px) 0 max(30px,env(safe-area-inset-bottom))}
+.machine{position:relative;isolation:isolate;z-index:2;border:1px solid #f4f0d9;border-bottom:0;border-radius:22px 22px 13px 13px;padding:17px 19px 0;background:linear-gradient(100deg,#d1cfba,#f3efdb 5%,#e4e0cd 78%,#c6c5b3);box-shadow:inset 0 3px 0 #fffbed,inset 0 -6px 0 #b1af9d,0 5px 0 #858878,0 9px 0 #545e51,0 17px 25px #0d302c66}
+.machine:before{content:'';position:absolute;inset:6px 6px 13px;pointer-events:none;border:1px solid #8e907a50;border-radius:17px 17px 7px 7px;box-shadow:0 1px 0 #fff8}
+.brand{display:flex;align-items:center;gap:9px;padding:0 3px 15px;position:relative}.fish{width:44px;height:39px;color:#285a50}.brand h1{font-size:20px;font-weight:900;line-height:1.25;color:#284c43;text-shadow:0 1px #fff;white-space:nowrap}.model{display:flex;align-items:center;gap:6px;font:700 10px var(--mono);color:#6e7564;margin-top:4px}.stripes{display:inline-block;width:28px;height:7px;background:linear-gradient(90deg,#ce5039 32%,transparent 32% 36%,#e6ac42 36% 66%,transparent 66% 70%,#368479 70%);transform:skew(-20deg)}.hardware{margin-left:auto;display:flex;align-items:center;gap:12px}.led{width:10px;height:10px;background:#8eda64;border:2px solid #68745a;border-radius:50%;box-shadow:0 1px 1px white,0 0 6px #9fca63,inset 0 1px 2px white}.vents{width:33px;height:24px;background:repeating-linear-gradient(90deg,#787c6f 0 2px,#b4b5a2 2px 3px,#f7f3df 3px 4px,transparent 4px 6px);border-radius:3px}.running .led{animation:blink 1.2s infinite alternate}@keyframes blink{to{background:#f0be4b;box-shadow:0 0 7px #f6b637}}
+.slot{height:25px;margin:0 -6px;position:relative;top:1px;border:1px solid #a4a391;border-radius:6px;background:linear-gradient(#777b6c,#333b33 35%,#17201c 55%,#454b40);box-shadow:0 2px 0 #f7f1db,inset 0 3px 4px #303a2e;transform:translateY(-5px)}.slot:after{content:'';position:absolute;inset:8px 7px 5px;border-radius:3px;background:#141c18;box-shadow:0 1px 0 #8f9382}
+.feed{position:relative;z-index:3;width:calc(100% - 48px);margin:-15px auto 0;filter:drop-shadow(2px 10px 7px #103f3955);transform-origin:center top}.receipt{position:relative;background:linear-gradient(#968e774d,transparent 13px),repeating-linear-gradient(0deg,#5b4d2405 0 1px,transparent 1px 3px),linear-gradient(92deg,#f8f5e8,#fffef5 24%,#fdfbf1 80%,#f5f2e4);padding:27px 20px 18px;font-size:14px;line-height:1.5}.receipt:after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);height:8px;background:linear-gradient(135deg,#faf8ed 50%,transparent 50%) 0 0/12px 8px repeat-x,linear-gradient(225deg,#faf8ed 50%,transparent 50%) 0 0/12px 8px repeat-x}.receipt:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#8b7e58 0.45px,transparent .7px);background-size:4px 5px;mix-blend-mode:multiply}
+.store{text-align:center}.store-name{font-size:23px;font-weight:900;line-height:1.3}.store-name span{display:inline-block;font:700 15px var(--mono);vertical-align:3px}.branch{margin:5px 0 11px;font-size:12px;color:#55564b}.meta,.row,.total,.foot-line{display:flex;align-items:center;justify-content:space-between;gap:6px}.meta,.foot-line{font:11px/1.6 var(--mono);color:#53554d;white-space:nowrap}.rule{height:1px;margin:12px 0;border-top:1.5px dashed #686a5d}.double{height:5px;border-top:1.5px solid;border-bottom:1.5px solid;margin:12px 0}.row{min-height:34px}.label{font-size:13px;color:#51554b;white-space:nowrap}.value{font-weight:700;text-align:right}.tabs{display:grid;grid-template-columns:1fr 1fr;padding:3px;background:#e5e5d7;border-radius:6px;margin:0 0 12px;border:1px solid #d9d9cc}.tabs button{display:flex;justify-content:center;align-items:center;gap:6px;height:35px;font-size:14px;font-weight:600;color:#676b60;border-radius:4px}.tabs button[aria-pressed=true]{background:#fffdf3;color:#245d50;box-shadow:0 1px 3px #3333}.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.select-wrap{position:relative;max-width:78%;display:flex;align-items:center;border-bottom:1px dotted #7b8275}.select-wrap svg{position:absolute;right:0;pointer-events:none;color:#286b61}.select-wrap select{appearance:none;-webkit-appearance:none;background:transparent;border:0;border-radius:0;padding:7px 21px 7px 0;max-width:100%;font:600 15px var(--sans);text-align:right;text-align-last:right}.clock-block{text-align:center;margin:14px 0 15px}.caption{font-size:12px;color:#66695d;display:flex;align-items:center;justify-content:center;gap:6px}.clock{font:700 42px/1.28 var(--mono);font-variant-numeric:tabular-nums;margin-top:3px;white-space:nowrap}.running .clock{color:#246557}.running .caption:before{content:'';width:6px;height:6px;border-radius:50%;background:#34846a;animation:blink 1s infinite alternate}.manual{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:8px 0 0}.manual input{border-bottom:2px solid #65766a;text-align:center;padding:2px 0;font-size:32px;font-weight:700;width:2.4em}.manual input:first-child{width:3.5em}.manual span{font-size:14px}.manual input::placeholder{color:#96998d}
+.total{min-height:54px}.total strong{font-size:16px;white-space:nowrap}.money{font:900 36px/1.2 var(--mono);text-align:right;white-space:nowrap;min-width:0}.money.small{font-size:25px}.money.tiny{font-size:19px}.currency{font:700 20px var(--sans);margin-right:3px}.notice{color:#a93629;font-size:13px;text-align:center;margin:10px 0;font-weight:600}.settings{margin:10px 0 11px}.settings summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:#61695d;font-size:12px;min-height:32px}.settings summary::-webkit-details-marker{display:none}.settings summary .icon{width:14px;height:14px}.settings[open] summary{color:#215f50}.settings[open] .arrow{transform:rotate(180deg)}.fields{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px;padding:7px 0 6px}.fields label{min-width:0;display:grid;gap:4px;text-align:center;font-size:11px;color:#606457}.fields input{width:100%;font-size:16px;text-align:center;padding:7px 0;background:#ebeadd;border:1px solid #d6d6c7;border-radius:4px;color:#232c26}.fields input:invalid{border-color:#be5949}
+.actions{width:calc(100% - 48px);margin:25px auto 0;display:flex;gap:10px}.primary{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#ffcd65,#f6b947);color:#382e1d;min-height:55px;border:1px solid #975d21;border-radius:9px;box-shadow:inset 0 2px 0 #ffdf93,0 4px 0 #a76827,0 7px 0 #15453c,0 10px 15px #143a3455;font-size:17px;font-weight:800}.primary:active{box-shadow:inset 0 2px 0 #ffdf93,0 2px 0 #a76827,0 4px 0 #15453c;transform:translateY(3px)}.primary .icon{width:20px;height:20px;stroke-width:2.2}.running .primary{background:linear-gradient(#f88765,#e96548);color:#331e16;border-color:#963e2d;box-shadow:inset 0 2px 0 #ffb29a,0 4px 0 #9e432d,0 7px 0 #15453c}.secondary{font-weight:600;color:#e1ede4;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;margin:17px auto 0;padding:8px 15px}.secondary:hover{color:white}.barcode{width:100%;height:37px;margin:14px auto 0;display:block;fill:#292d27}.barcode-text{text-align:center;font:11px var(--mono);margin:5px 0 0}.bottom{text-align:center;font-size:11px;color:#626458;margin-top:10px}.memo{position:relative;min-height:101px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding-right:98px}.memo small{font-size:11px;color:#6a695d}.memo p{font-size:13px;font-weight:600;line-height:1.65}.stamp{position:absolute;right:-5px;top:50%;width:99px;height:99px;color:var(--red);transform:translateY(-50%) rotate(-15deg);opacity:.88;mix-blend-mode:multiply}.stamp svg{width:100%;height:100%;overflow:visible}.stamp text{font-family:var(--sans);font-weight:900;fill:currentColor}.stamp .seal-main{font-size:19px}.stamp .seal-small{font-size:9px}.stamp .seal-mini{font:700 8px var(--mono)}.result .receipt{padding-top:30px}.result .total{min-height:72px}.result .money:not(.small):not(.tiny){font-size:41px}.result .row{min-height:36px}.result .barcode{height:46px}.result .feed{transform:rotate(-.65deg)}.printing .receipt{animation:print .68s cubic-bezier(.19,.75,.28,1) both}.printing .stamp{animation:press .32s .63s both}@keyframes print{0%{clip-path:inset(0 0 99% 0);transform:translateY(-8px)}35%{clip-path:inset(0 0 60% 0)}60%{clip-path:inset(0 0 36% 0)}100%{clip-path:inset(0 0 -12px 0);transform:translateY(0)}}@keyframes press{0%{opacity:0;transform:translateY(-50%) rotate(-24deg) scale(1.8)}65%{opacity:1;transform:translateY(-50%) rotate(-15deg) scale(.94)}100%{opacity:.88;transform:translateY(-50%) rotate(-15deg) scale(1)}}
+@media(max-width:365px){main{width:calc(100% - 18px)}.machine{padding-left:14px;padding-right:14px}.feed,.actions{width:calc(100% - 34px)}.receipt{padding-left:15px;padding-right:15px}.brand h1{font-size:18px}.fish{width:36px}.hardware{gap:8px}.vents{width:25px}.clock{font-size:36px}.money{font-size:32px}.result .money:not(.small):not(.tiny){font-size:34px}.store-name{font-size:21px}.meta{font-size:10px}.memo p{font-size:12px}.tabs button{font-size:13px}.select-wrap select{font-size:14px}.money.tiny{font-size:16px}}
+@media(max-width:310px){.vents{display:none}.brand h1{font-size:16px}.receipt{padding-left:10px;padding-right:10px}.clock{font-size:32px}.meta{flex-wrap:wrap}.total{flex-wrap:wrap}.money{margin-left:auto}.store-name span{display:none}}
+@media(min-width:700px){main{padding-top:56px}.machine{padding-top:21px}.receipt{padding-left:25px;padding-right:25px}.brand h1{font-size:22px}.clock{font-size:46px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media print{body{background:#fff}.machine,.actions,.secondary{display:none!important}main{padding:0;width:80mm}.feed{width:100%;filter:none;margin:0;transform:none!important}.receipt{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}.receipt:after{display:none}}
+</style>
+</head>
+<body>
+<main id="app">
+<header class="machine">
+<div class="brand">
+<svg class="fish" viewBox="0 0 52 42" aria-hidden="true" shape-rendering="crispEdges">
+<g fill="currentColor"><path d="M4 17h5v-5h6V8h9V4h13v5h-5v3h6v5h5v-4h6v-3h3v24h-4v-4h-5v-4h-5v5h-7v4H16v-4H9v-5H4z"/><path d="M4 6h4v4H4zM0 13h3v3H0z"/></g>
+<path fill="#eee9d5" d="M9 18h5v-4h17v4h5v8h-5v4H16v-4H9zM42 20h5v5h-5z"/><path fill="currentColor" d="M14 18h4v4h-4zM23 22h4v4h-4zM27 18h4v4h-4z"/><path fill="#d85538" d="M3 25h8v3H3z"/>
+</svg>
+<div><h1>带薪摸鱼小票机</h1><div class="model"><i class="stripes"></i> MOYU · MP-001</div></div>
+<div class="hardware" aria-hidden="true"><i class="led"></i><i class="vents"></i></div>
+</div>
+<div class="slot"></div>
+</header>
+<div class="feed">
+<article class="receipt" aria-label="摸鱼小票">
+<div class="store">
+<div class="store-name"><span>✳</span> 摸鱼便利店 <span>✳</span></div>
+<p class="branch">工位分店 · 第 996 号收银台</p>
+</div>
+<div class="meta"><time id="date"></time><span id="serial"></span></div>
+<div class="rule"></div>
+<div class="tabs" id="tabs" role="group" aria-label="计费方式">
+<button id="liveTab" type="button" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4M12 14l3-3M19 7l2-2"/></svg>现场计时</button>
+<button id="manualTab" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6zM18 11h.01"/></svg>补打小票</button>
+</div>
+<div class="row"><span class="label">摸鱼事由</span>
+<div class="select-wrap" id="reasonBox"><select id="reason" aria-label="摸鱼事由">
+<option>等 Codex 写代码</option><option>去茶水间接水</option><option>带薪蹲坑</option><option>等电脑重启</option><option>假装在看报表</option><option>开会时走神</option><option>研究午饭吃什么</option><option>去楼下透口气</option><option>和同事聊两句</option><option>等甲方回消息</option><option>纯粹不想上班</option>
+</select><svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+<span id="reasonText" class="value" hidden></span></div>
+<div class="clock-block" id="clockBlock"><div class="caption" id="caption">本次摸鱼时长</div><div class="clock" id="clock" role="timer">00:00:00</div>
+<div class="manual" id="manual" hidden><input id="minutes" type="number" min="0" max="99999" step="1" inputmode="numeric" placeholder="00" autocomplete="off" aria-label="分钟"><span>分</span><input id="seconds" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="00" autocomplete="off" aria-label="秒"><span>秒</span></div>
+</div>
+<div id="finalRows" hidden>
+<div class="row"><span class="label">摸鱼时长</span><strong id="duration" class="value"></strong></div>
+<div class="row"><span class="label">结算方式</span><span class="value" id="payType"></span></div>
+</div>
+<div class="double"></div>
+<div class="total"><strong id="totalLabel">折合工资</strong><div class="money" id="money"><span class="currency">¥</span><span id="amount">0.00</span></div></div>
+<div class="double"></div>
+<details class="settings" id="settings">
+<summary><svg class="icon" viewBox="0 0 24 24"><path d="M21 4H14M10 4H3M21 12H12M8 12H3M21 20H16M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>工资设置<svg class="icon arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="fields">
+<label>月薪（元）<input id="salary" type="number" value="10000" min="0.01" max="99999999" step="0.01" inputmode="decimal" autocomplete="off" required></label>
+<label>每月工作日<input id="days" type="number" value="22" min="0.01" max="31" step="0.01" inputmode="decimal" autocomplete="off" required></label>
+<label>每天小时<input id="hours" type="number" value="8" min="0.01" max="24" step="0.01" inputmode="decimal" autocomplete="off" required></label>
+</div>
+</details>
+<p id="error" role="alert" class="notice" hidden></p>
+<div id="finished" hidden>
+<div class="memo">
+<small>收银员备注 / 007</small><p id="remark"></p>
+<div class="stamp" aria-label="摸鱼属实，已核销">
+<svg viewBox="0 0 108 108" aria-hidden="true">
+<defs><filter id="rough" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="3" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g filter="url(#rough)">
+<g fill="none" stroke="currentColor"><circle cx="54" cy="54" r="49" stroke-width="3"/><circle cx="54" cy="54" r="44.5" stroke-width="1.3"/><path d="M16 39H92M16 68H92" stroke-width="1.8"/></g>
+<text x="54" y="31" text-anchor="middle" class="seal-small">★ 人 事 部 ★</text><text x="54" y="61" text-anchor="middle" class="seal-main">摸鱼属实</text><text x="54" y="82" text-anchor="middle" class="seal-small">已 核 销</text><text x="54" y="92" text-anchor="middle" class="seal-mini">NO.007</text>
+</g></svg></div>
+</div>
+<div class="rule"></div>
+<div class="foot-line"><span>支付：老板的时间</span><span>找零：¥0.00</span></div>
+</div>
+<svg id="barcode" class="barcode" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges"></svg>
+<div class="barcode-text" id="barcodeText"></div>
+<p class="bottom" id="bottom">* 热敏纸怕热，打工人也怕 *</p>
+</article>
+</div>
+<div class="actions"><button class="primary" id="action" type="button"><svg class="icon" id="actionIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg><span id="actionText">开始计时</span></button></div>
+<button id="cancel" class="secondary" hidden><svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-7L3 8M3 3v5h5"/></svg>这单不算</button>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const payInputs=[$('salary'),$('days'),$('hours')];
+const notes=[
+'代码是它写的，钱是你挣的。',
+'水接了半杯，八卦接了一整壶。',
+'工位空了，岗位还在。',
+'电脑在重启，你也差不多。',
+'表格没动，滚轮辛苦了。',
+'人到齐了，魂还在路上。',
+'本次决策难度高于本职工作。',
+'公司没给氧气补贴，只好自取。',
+'说好两句，标点符号另算。',
+'甲方正在输入，你正在入账。',
+'理由充分，懒得展开。'
+];
+const icons={start:'<path d="M6 4l14 8-14 8z" fill="currentColor"/>',stop:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>',print:'<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6zM18 11h.01"/>',again:'<path d="M3 12a9 9 0 1 0 3-7L3 8M3 3v5h5"/>'};
+let mode='live',state='ready',started=0,ticker=0,elapsed=0,rate=null,order=0;
+const pad=n=>String(n).padStart(2,'0');
+function dateParts(d){return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate()),pad(d.getHours()),pad(d.getMinutes()),pad(d.getSeconds())]}
+function setDate(d){const [y,m,day,h,min,s]=dateParts(d);$('date').textContent=`${y}/${m}/${day} ${h}:${min}:${s}`}
+function newOrder(){order=(Math.floor(Math.random()*900000)+100000);$('serial').textContent='NO.'+order;setDate(new Date());barcode()}
+function barcode(){
+ const d=dateParts(new Date());let code=d[0].toString().slice(-2)+d[1]+d[2]+String(order);
+ const sum=[...code].reduce((a,c,i)=>a+Number(c)*(i%2?3:1),0);code+=(10-sum%10)%10;
+ const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+ const parity=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+ const invert=s=>[...s].map(c=>c==='1'?'0':'1').join('');let bits='101';
+ for(let i=1;i<7;i++){const item=L[Number(code[i])];bits+=parity[Number(code[0])][i-1]==='L'?item:invert([...item].reverse().join(''))}
+ bits+='01010';for(let i=7;i<13;i++)bits+=invert(L[Number(code[i])]);bits+='101';
+ const svg=$('barcode');svg.replaceChildren();svg.setAttribute('viewBox','0 0 113 40');
+ [...bits].forEach((b,i)=>{if(b==='0')return;const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',i+9);r.setAttribute('width','1');r.setAttribute('height',i<3||(i>=45&&i<50)||i>91?'40':'36');svg.append(r)});
+ $('barcodeText').textContent=code[0]+'  '+code.slice(1,7).split('').join(' ')+'  '+code.slice(7).split('').join(' ');
+}
+function timeText(n){return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(pad).join(':')}
+function durationText(n){const h=Math.floor(n/3600),m=Math.floor(n/60)%60;return (h?h+'小时 ':'')+(m||h?m+'分 ':'')+n%60+'秒'}
+function error(msg=''){$('error').hidden=!msg;$('error').textContent=msg}
+function getRate(report=false){
+ const bad=payInputs.findIndex(el=>!el.validity.valid||!Number.isFinite(el.valueAsNumber));
+ if(bad!==-1){if(report){$('settings').open=true;error(['月薪请输入 0.01 到 99999999 元','每月工作日请输入 0.01 到 31 天','每天工时请输入 0.01 到 24 小时'][bad]);payInputs[bad].focus()}return null}
+ const [salary,days,hours]=payInputs.map(el=>BigInt(Math.round(el.valueAsNumber*100)));
+ return {numerator:salary*10000n,denominator:days*hours*3600n};
+}
+function renderMoney(n,r){
+ let str='--.--';if(r){const cents=(r.numerator*BigInt(n)+r.denominator/2n)/r.denominator;str=String(cents/100n)+'.'+String(cents%100n).padStart(2,'0')}
+ $('amount').textContent=str;$('money').className='money'+(str.length>11?' tiny':str.length>7?' small':'');
+ if(str.length>14)$('money').style.fontSize='13px';else $('money').style.removeProperty('font-size');
+}
+function manualSeconds(report=false){
+ const m=$('minutes'),s=$('seconds');let bad=null,msg='';
+ if(!m.validity.valid){bad=m;msg='分钟请输入 0 到 99999 的整数'}else if(!s.validity.valid){bad=s;msg='秒数请输入 0 到 59 的整数'}
+ const n=Number(m.value||0)*60+Number(s.value||0);
+ if(!bad&&n===0&&report){bad=m;msg='至少得摸一秒吧。'}
+ if(bad){if(report){error(msg);bad.focus()}return null}return n;
+}
+function preview(){if(state!=='ready')return;error();const n=mode==='manual'?manualSeconds():0;renderMoney(n||0,n===null?null:getRate())}
+function action(text,icon){$('actionText').textContent=text;$('actionIcon').innerHTML=icons[icon]}
+function setMode(next){
+ if(state!=='ready')return;mode=next;const manual=mode==='manual';
+ $('liveTab').setAttribute('aria-pressed',String(!manual));$('manualTab').setAttribute('aria-pressed',String(manual));
+ $('clock').hidden=manual;$('manual').hidden=!manual;$('caption').textContent=manual?'补打时长':'本次摸鱼时长';
+ action(manual?'补打小票':'开始计时',manual?'print':'start');preview();
+}
+function tick(){if(state!=='running')return;const n=Math.max(0,Math.floor((Date.now()-started)/1000));if(n===elapsed)return;elapsed=n;$('clock').textContent=timeText(n);renderMoney(n,rate);setDate(new Date())}
+function start(){
+ rate=getRate(true);if(!rate)return;error();state='running';started=Date.now();elapsed=0;
+ $('app').className='running';$('tabs').hidden=true;$('settings').open=false;$('settings').hidden=true;$('reasonBox').hidden=true;$('reasonText').hidden=false;$('reasonText').textContent=$('reason').value;
+ $('cancel').hidden=false;$('caption').textContent='正在摸鱼';$('totalLabel').textContent='已挣到';$('bottom').textContent='* 收银员暂时不在工位 *';action('回来了，结账','stop');setDate(new Date());renderMoney(0,rate);ticker=setInterval(tick,200);
+}
+function checkout(n){
+ clearInterval(ticker);state='result';error();$('app').className='result printing';
+ for(const id of ['tabs','clockBlock','settings','cancel','reasonBox'])$(id).hidden=true;
+ for(const id of ['reasonText','finalRows','finished'])$(id).hidden=false;
+ $('settings').open=false;$('reasonText').textContent=$('reason').value;$('duration').textContent=durationText(n);$('payType').textContent=mode==='manual'?'补打 · 按秒计薪':'现场 · 按秒计薪';
+ $('totalLabel').textContent='折合工资';renderMoney(n,rate);$('remark').textContent=n===0?'刚坐下就回来了？':notes[$('reason').selectedIndex];
+ $('bottom').textContent='* 本单已计入工资，请勿重复报销 *';setDate(new Date());barcode();action('再来一次','again');window.scrollTo({top:0,behavior:'instant'});
+}
+function reset(){
+ clearInterval(ticker);state='ready';elapsed=0;rate=null;$('app').className='';error();
+ for(const id of ['tabs','clockBlock','settings','reasonBox'])$(id).hidden=false;
+ for(const id of ['reasonText','finalRows','finished','cancel'])$(id).hidden=true;
+ $('clock').textContent='00:00:00';$('totalLabel').textContent='折合工资';$('minutes').value='';$('seconds').value='';$('bottom').textContent='* 热敏纸怕热，打工人也怕 *';newOrder();setMode('live');window.scrollTo({top:0,behavior:'instant'});
+}
+$('liveTab').addEventListener('click',()=>setMode('live'));
+$('manualTab').addEventListener('click',()=>setMode('manual'));
+$('action').addEventListener('click',()=>{
+ if(state==='result'){reset();return}
+ if(state==='running'){tick();checkout(elapsed);return}
+ if(mode==='live'){start();return}
+ const n=manualSeconds(true);if(n===null)return;rate=getRate(true);if(rate)checkout(n);
+});
+$('cancel').addEventListener('click',reset);
+[...payInputs,$('minutes'),$('seconds')].forEach(el=>{el.addEventListener('input',preview);el.addEventListener('focus',()=>el.select());el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur();if(el===$('minutes'))$('seconds').focus();else if(el===$('seconds'))$('action').click();else if(getRate(true))$('settings').open=false}})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});window.addEventListener('pageshow',tick);
+newOrder();setMode('live');
+</script>
+</body>
+</html>
