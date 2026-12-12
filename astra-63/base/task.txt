@@ -1,0 +1,13 @@
+下面是个能跑的模拟例子。客服说，明明付了钱，用户在第二页能翻到那笔充值，复制微信交易号到搜索框里却搜不到。修好这个查询。只返回可直接保存成 ledger.cjs 的纯 JavaScript 源码，保留导出和函数签名；不要 Markdown、不要调用工具、不要访问任何文件。Node 22+，不用第三方包。
+
+业务约定：只显示指定用户已支付的在线充值（kind 是 topup，status 是 paid），不含赠送或兑换。rows 是不限时间的支付通知快照，同一用户同一支付渠道的同一笔交易可能重复，保留 id 最大的合格行；不同渠道的同号交易算两笔。先确定这些行，再按可选的 q 精确匹配商户订单号 order 或渠道交易号 tx（两者都是非空字符串，q 去掉首尾空格，空串不筛选）。按 paidAt 从新到旧排，同一时刻 id 大的在前。paidAt 为带 Z 或时区偏移的 ISO 时间串，id、uid 为安全整数。page 从 1 起，size 为正整数。total 和 cents 是匹配全集的笔数与总分数，ids 是当前页的 id 列表。金额 amount 是非负十进制元字符串，最多两位小数，合计分数在安全整数内。不要改动传入的数据。
+
+支付渠道字段叫 channel，值为 wx 或 ali；同渠道按 tx 判重。
+
+module.exports = function ledger(rows, uid, q = '', page = 1, size = 10) {
+  const list = rows.filter(r => r.uid === uid && r.status === 'paid')
+    .sort((a,b) => b.paidAt.localeCompare(a.paidAt))
+    .slice((page-1)*size, page*size)
+    .filter(r => !q || r.order === q);
+  return {total:list.length, cents:list.reduce((s,r)=>s+Number(r.amount)*100,0), ids:list.map(r=>r.id)};
+};
