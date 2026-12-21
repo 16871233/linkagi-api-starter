@@ -38,7 +38,7 @@
     <section id="trial" class="section">
       <p class="eyebrow">先确认当前进度</p>
       <h2>申请体验，不等于额度已经到账。</h2>
-      <p>新用户注册后，加入 QQ 群 <strong>342205412</strong>，并在<a href="https://www.v2ex.com/t/1264781">活动帖</a>留言，站内 ID 单独发给群客服，可领取 <strong>5 元站内 API 体验额度</strong>。由人工核对发放，注册不会自动到账。</p>
+      <p>本站不对中国大陆用户开放。新用户注册后加入 QQ 群 <strong>342205412</strong>，在<a href="https://www.v2ex.com/t/1266197">活动帖</a>留言，再把站内 ID 私发给群客服。客服核对后发放 5 元 API 体验额度。</p>
       <p>已经申请过的，先到<a href="https://api.linktoagi.com/wallet">钱包</a>核对可用余额。如果还没收到或不确定处理进度，在原申请处说明站内 ID 和申请时间，请客服核对。余额为零也可能是额度已经使用，不能据此重复领取。</p>
       <div class="actions"><a class="button" href="https://api.linktoagi.com/sign-up">注册 LinkAGI</a><a class="button" href="https://qm.qq.com/q/E968hOM5Ka">加入 QQ 群</a><a class="button" href="https://docs.linktoagi.com/about.html#support">联系客服</a></div>
     </section>
@@ -47,7 +47,7 @@
       <p class="eyebrow">从到账到调用记录</p>
       <h2>按这个顺序检查。</h2>
       <ol class="steps">
-        <li><h3>选好模型和分组</h3><p>打开<a href="https://api.linktoagi.com/pricing">模型广场</a>，复制完整模型名，核对接口类型、分组和客户端限制。Codex 分组倍率为 Sale 0.08 / Plus 0.15 / Pro 0.25 / Pro+ 0.35；倍率不是一条请求的价格，输入、输出、缓存和服务等级要分别看。</p><p><a href="gpt-groups.html">查看分组与价格说明 →</a></p></li>
+        <li><h3>选好模型和分组</h3><p>打开<a href="https://api.linktoagi.com/pricing">模型广场</a>，复制完整模型名，核对接口类型、分组和客户端限制。Codex 分组倍率为 Sale 0.10 / Plus 0.16 / Pro 0.25 / Pro+ 0.35；倍率不是一条请求的价格，输入、输出、缓存和服务等级要分别看。</p><p><a href="gpt-groups.html">查看分组与价格说明 →</a></p></li>
         <li><h3>创建一把单独测试的 Key</h3><p>在<a href="https://api.linktoagi.com/keys">API 密钥</a>中选择对应分组，并核对 Key 的可用额度、有效期和模型范围。Key 的额度上限与账号余额需要同时满足调用要求。不要把 Key 发到帖子、群聊或本页。</p></li>
         <li><h3>按正在使用的客户端配置</h3><p>先打开对应教程，填入地址、自己的 Key 和完整模型名。不要把不同客户端的地址格式混用；修改配置后，确认当前客户端会话实际读到了新设置。</p><div class="actions"><a class="button" href="https://docs.linktoagi.com/codex-api.html">Codex 教程</a><a class="button" href="https://docs.linktoagi.com/claude-code-api.html">Claude Code 参考</a><a class="button" href="https://docs.linktoagi.com/gemini-cli-api.html">Gemini CLI 参考</a><a class="button" href="https://docs.linktoagi.com/">其他接入文档</a></div><p class="quiet">Claude Code、Gemini CLI 的链接提供配置参考，不代表完整客户端流程已由本页实测。模型列表可读取，也不代表工具调用、长会话等功能都已验证。</p></li>
         <li><h3>发送一条短请求，核对日志</h3><p>先让模型“只回复：接入成功”。关闭自动循环、批量任务，暂时去掉图片、工具调用和超长历史。收到回复后，打开<a href="https://api.linktoagi.com/usage-logs/common">使用日志</a>，按时间核对模型、状态、Token 和扣费，再用一个小任务检查你真正需要的功能。</p><p>客户端超时后先查日志，避免重复执行。基础调用成功，也不代表后续每种任务都兼容。</p></li>
@@ -70,6 +70,6 @@
       <div class="actions"><a class="button" href="api-errors.html">401 / 403 / 404 / 429 排错</a><a class="button" href="claude-cache.html">Claude 缓存排查</a><a class="button primary" href="https://api.linktoagi.com/usage-logs/common">查看我的使用日志</a></div>
     </section>
   </main>
-  <footer class="wrap footer"><p>LinkAGI 运营方维护 · 更新于 2026-11-20</p><nav aria-label="页脚"><a href="./">返回接入导航</a><a href="https://api.linktoagi.com">LinkAGI 官网</a><a href="https://docs.linktoagi.com/">完整文档</a></nav></footer>
+  <footer class="wrap footer"><p>LinkAGI 运营方维护 · 更新于 2026-12-21</p><nav aria-label="页脚"><a href="./">返回接入导航</a><a href="https://api.linktoagi.com">LinkAGI 官网</a><a href="https://docs.linktoagi.com/">完整文档</a></nav></footer>
 </body>
 </html>

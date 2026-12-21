@@ -6,17 +6,19 @@ LinkAGI 是面向开发者的 AI API 中转站，提供人民币按量计费、�
 
 **[打开在线接入导航](https://16871233.github.io/linkagi-api-starter/)**：复制客户端地址、查看首次调用步骤、估算 Token 费用。
 
+**本站不对中国大陆用户开放。** 支持 Google、GitHub、LINUX DO 登录，最低充值 5 元。
+
 [注册 LinkAGI](https://api.linktoagi.com/sign-up) · [实时模型与价格](https://api.linktoagi.com/pricing) · [完整中文文档](https://docs.linktoagi.com/) · [联系客服](https://docs.linktoagi.com/about.html#support)
 
-**加入交流群并在[活动帖](https://www.v2ex.com/t/1264781)留言，可领取 5 元体验额度**：[加入 QQ 群 342205412](https://qm.qq.com/q/E968hOM5Ka)。当前输入、输出和缓存价格都在[模型广场](https://api.linktoagi.com/pricing)，选好模型与分组后即可查看。
+**加入交流群并在[活动帖](https://www.v2ex.com/t/1266197)留言，私发站内 ID 给群客服，核对后可领取 5 元体验额度**：[加入 QQ 群 342205412](https://qm.qq.com/q/E968hOM5Ka)。当前输入、输出和缓存价格都在[模型广场](https://api.linktoagi.com/pricing)，选好模型与分组后即可查看。
 
 QQ 交流群：**342205412** · [点击加群](https://qm.qq.com/q/E968hOM5Ka) · [群二维码与客服入口](https://docs.linktoagi.com/about.html#qq-community)。
 
 [<img src="docs/assets/qq-group.jpg" alt="LinkAGI QQ 交流群 342205412" width="200">](https://qm.qq.com/q/E968hOM5Ka)
 
-Codex 分组倍率：**Sale 0.08 / Plus 0.15 / Pro 0.25 / Pro+ 0.35**。各模型输入、输出、缓存和服务等级价格见[实时模型广场](https://api.linktoagi.com/pricing)。
+Codex 分组倍率：**Sale 0.10 / Plus 0.16 / Pro 0.25 / Pro+ 0.35**。各模型输入、输出、缓存和服务等级价格见[实时模型广场](https://api.linktoagi.com/pricing)。
 
-**消费抽奖已上线**：每消费满 20 元获得 1 次抽奖机会，最高可得 100 元站内额度，入口在控制台[钱包](https://api.linktoagi.com/wallet)。
+我们注重口碑，也看重服务质量。[11 月 30 日的 100 条连续使用记录与检测报告](https://16871233.github.io/linkagi-api-starter/reports.html)保留了原图与检测提示。四份完整报告仅涉及当时的 Pro / Pro+。如遇到慢请求，可按[反馈模板](https://16871233.github.io/linkagi-api-starter/first-call.html#feedback)联系支持。
 
 **选分组时注意：** 按客户端与模型所需接口选择分组，当前限制以模型广场和站内公告为准。
 
@@ -28,7 +30,7 @@ Codex 分组倍率：**Sale 0.08 / Plus 0.15 / Pro 0.25 / Pro+ 0.35**。各模�
 
 已经申请或领到体验额度？先看[首次调用清单](https://16871233.github.io/linkagi-api-starter/first-call.html)，核对到账、客户端配置和使用日志；遇到问题可直接使用页面中的反馈模板。
 
-1. 注册并完成邮箱验证，联系客服领取体验额度，或在[钱包](https://api.linktoagi.com/wallet)充值。
+1. 选择第三方登录，或用支持的邮箱注册并验证，联系客服领取体验额度，或在[钱包](https://api.linktoagi.com/wallet)充值。
 2. 从[模型广场](https://api.linktoagi.com/pricing)选择模型和分组，再到[API 密钥](https://api.linktoagi.com/keys)创建独立测试 Key。
 3. 按下方教程配置客户端，先发送一条短请求。
 4. 到[使用日志](https://api.linktoagi.com/usage-logs/common)核对模型、Token、状态与扣费，再决定是否继续使用。

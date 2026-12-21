@@ -2,13 +2,15 @@
 
 这里是 LinkAGI 运营方维护的配置模板。已有 Codex CLI，想换成 LinkAGI 的 API，可以用这个独立配置，不必覆盖原来的 `config.toml`。
 
+**本站不对中国大陆用户开放。** 支持 Google、GitHub、LINUX DO 登录，最低充值 5 元。
+
 [注册 LinkAGI](https://api.linktoagi.com/sign-up) · [查看模型和价格](https://api.linktoagi.com/pricing) · [领取 5 元体验额度](https://16871233.github.io/linkagi-api-starter/#trial)
 
-新用户加入 QQ 群 **342205412**，并在[活动帖](https://www.v2ex.com/t/1264781)留言，可领取 **5 元站内 API 体验额度**。
+新用户加入 QQ 群 **342205412**，并在[活动帖](https://www.v2ex.com/t/1266197)留言，私发站内 ID 给群客服，核对后可领取 **5 元站内 API 体验额度**。
 
 ## 先选分组
 
-Codex 分组倍率为 **Sale 0.08 / Plus 0.15 / Pro 0.25**。Sale 限 Codex；接自己的脚本或其他客户端时，选择标注“可外接”的分组。倍率是站内计费系数，具体人民币单价和客户端限制看模型广场。
+Codex 分组倍率为 **Sale 0.10 / Plus 0.16 / Pro 0.25 / Pro+ 0.35**。Sale 限 Codex；接自己的脚本或其他客户端时，选择标注“可外接”的分组。倍率是站内计费系数，具体人民币单价和客户端限制看模型广场。
 
 在 [API 密钥](https://api.linktoagi.com/keys) 创建对应分组的 Key，账号有调用额度后再启动。模板模型是 `gpt-6.1-sol`，也可以替换为该分组支持的其他 Responses 模型。
 

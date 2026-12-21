@@ -25,8 +25,9 @@
     <section class="hero">
       <div>
         <p class="eyebrow">AI API ACCESS FOR DEVELOPERS</p>
-        <h1>Choose a model.<br>Pay for what you use.</h1>
-        <p class="lead">LinkAGI provides access to GPT, Claude, Gemini and other model families, with usage-based billing in CNY. Create separate API keys for your projects and review token usage and charges for each request.</p>
+        <h1>One API for GPT,<br>Claude and Gemini.</h1>
+        <p class="lead">LinkAGI is an independent API gateway. Set a separate key for each project and see token counts and charges for individual requests. Billing is in CNY, with a minimum top-up of CNY 5.</p>
+        <p>Not available to users in mainland China. You can sign in with Google or GitHub.</p>
         <div class="actions"><a class="button primary" href="https://api.linktoagi.com/sign-up">Create an account ↗</a><a class="button" href="https://api.linktoagi.com/pricing">Browse live prices</a></div>
         <p class="quiet">Already registered? <a href="https://api.linktoagi.com/sign-in">Sign in</a>.</p>
       </div>
@@ -42,8 +43,14 @@
     <section id="pricing" class="section">
       <h2>Check the full request cost</h2>
       <p>Input, output and cached tokens can have different prices. Choose the exact model and group in the <a href="https://api.linktoagi.com/pricing">live model marketplace</a> to see the applicable rates. A group multiplier alone is not the total price of a request.</p>
-      <p>The account balance is billed in CNY. Available models, payment methods and route restrictions are shown on the main site.</p>
+      <p>As of December 21, 2026, <code>gpt-6.3-astra</code> is listed in all four Codex groups: Sale (0.10×), Plus (0.16×), Pro (0.25×) and Pro+ (0.35×). Check current rates before connecting.</p>
       <div class="actions"><a class="button primary" href="https://api.linktoagi.com/pricing">See models and prices ↗</a><a class="button" href="https://api.linktoagi.com/usage-logs/common">View usage logs</a></div>
+    </section>
+    <section class="section" id="connect">
+      <h2>Connect an existing client</h2>
+      <p>For an OpenAI-compatible client that asks for a base URL, enter <code>https://api.linktoagi.com/v1</code>. Choose a supported model and group and create a <a href="https://api.linktoagi.com/keys">project key</a>. If the client appends <code>/v1</code> itself, enter only <code>https://api.linktoagi.com</code>.</p>
+      <p>For a billing example, see the <a href="reports.html">100 consecutive requests and archived test reports</a> from November 30, 2026. The four detailed reports cover Pro and Pro+ at the time, not Sale or GPT-6.3 Astra.</p>
+      <p>New users can request CNY 5 in API credit. Join QQ group <a href="assets/qq-group.jpg">342205412</a>, leave a note on the <a href="https://www.v2ex.com/t/1266197">V2EX post</a> and send your account ID to group support privately. Support checks requests manually. Signing up alone does not issue credit.</p>
     </section>
     <section id="resources" class="section resources">
       <div><p class="eyebrow">DEVELOPER RESOURCES</p><h2>Start with an existing example</h2><p>The public repository contains client configuration examples, a Postman collection and an API schema. Each example needs your own key and a currently available model ID. Check the integration status for what has been tested.</p><p>The main documentation is in Chinese. For setup questions, contact <a href="mailto:linktoagi@163.com">linktoagi@163.com</a>.</p></div>
@@ -56,6 +63,6 @@
     </section>
     <section class="footer-cta"><h2>Have a project in mind?</h2><p>Check the model and price, then try a small task.</p><a class="button primary" href="https://api.linktoagi.com">Visit LinkAGI ↗</a></section>
   </main>
-  <footer class="wrap footer"><p>Maintained by LinkAGI · Independent third-party API service · Updated November 12, 2026.</p><nav aria-label="Footer"><a href="https://api.linktoagi.com/privacy-policy">Privacy policy</a><a href="mailto:linktoagi@163.com">Contact</a><a href="./" lang="zh-CN">中文</a></nav></footer>
+  <footer class="wrap footer"><p>Maintained by LinkAGI · Independent third-party API service · Updated December 21, 2026.</p><nav aria-label="Footer"><a href="https://api.linktoagi.com/privacy-policy">Privacy policy</a><a href="mailto:linktoagi@163.com">Contact</a><a href="./" lang="zh-CN">中文</a></nav></footer>
 </body>
 </html>
