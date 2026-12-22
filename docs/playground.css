@@ -1,0 +1,30 @@
+h1 { font-size:clamp(32px,4vw,54px); line-height:1.24; letter-spacing:-.035em }
+h2 { font-size:clamp(23px,3vw,30px) }
+.hero { padding:52px 0 }
+figure { margin:0; justify-self:center; width:100%; max-width:390px }
+.hero figure { max-width:420px }
+img { width:100%; height:auto; display:block; border-radius:14px; border:1px solid var(--line) }
+figcaption, caption { margin-top:.7em; font-size:13px; color:var(--muted); text-align:center }
+.step { display:grid; grid-template-columns:1.25fr 1fr; gap:72px; align-items:center }
+.step p { font-size:16px }
+.step .eyebrow { font-size:12px }
+blockquote { margin:1em 0; border-left:3px solid #b35b1a; background:#fcf2e1; padding:1em 1.1em; border-radius:0 8px 8px 0 }
+code { overflow-wrap:anywhere; font-size:.95em; color:var(--green) }
+table { background:#fff; width:100%; border-radius:10px; border-spacing:0; border:1px solid var(--line); font-size:15px }
+caption { text-align:left; padding-bottom:10px }
+th,td { text-align:left; padding:14px; font-weight:500 }
+tbody th,td { border-top:1px solid var(--line) }
+td, th:last-child { text-align:right; font-weight:700 }
+.footer-cta .actions { justify-content:center }
+.copy[hidden] { display:none }
+@media(max-width:760px) {
+  .step,.hero { grid-template-columns:1fr; gap:18px; padding:30px 0 }
+  .hero figure { max-width:315px }
+  .hero h1 { margin-bottom:14px }
+  .hero .lead { font-size:16px; margin:14px 0 }
+  .button { padding:10px 13px }
+  .hero .actions { gap:8px }
+  .step figure { max-width:340px }
+  th,td { padding:11px }
+  h1,h2 { text-wrap:balance }
+}

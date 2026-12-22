@@ -4,6 +4,8 @@
 
 LinkAGI 是面向开发者的 AI API 中转站，提供人民币按量计费、独立 API Key、模型与分组选择，以及逐次调用日志。这个仓库放接入说明、请求样例和排错工具，由 LinkAGI 运营方维护。
 
+**[图生图练习](https://16871233.github.io/linkagi-api-starter/playground.html)** · 下载一张蓝杯子的插画，给它换个背景，再点「用作参考图」继续改。附两段提示词和手机操作截图。游乐场按请求计费。
+
 **[打开在线接入导航](https://16871233.github.io/linkagi-api-starter/)**：复制客户端地址、查看首次调用步骤、估算 Token 费用。
 
 **本站不对中国大陆用户开放。** 支持 Google、GitHub、LINUX DO 登录，最低充值 5 元。
@@ -217,4 +219,4 @@ curl -i 'https://api.linktoagi.com/v1beta/models/gemini-3.1-pro:generateContent'
 
 如果这份速查帮你定位了问题，欢迎 Star 或分享给同样在配置 Codex、Claude Code、Gemini CLI 的开发者。
 
-目录互链：[Commercial Hub](https://hub.apiops.cloud/) · 第三方 AI API 服务目录。
+目录互链：[Commercial Hub](https://hub.apiops.cloud/) · [ToolIndex](https://toolindex.org/)（开发工具目录）。

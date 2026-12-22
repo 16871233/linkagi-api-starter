@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPT Image 图生图教程｜换个背景，再给标题留点位置 · LinkAGI</title>
+  <meta name="description" content="在 LinkAGI 游乐场上传图片，点「用作参考图」接着改。附一张可下载的蓝杯子、两段提示词，按次价格和手机操作截图。">
+  <link rel="canonical" href="https://16871233.github.io/linkagi-api-starter/playground.html">
+  <meta property="og:title" content="图生图改到第二轮，怎么接着改上一张？">
+  <meta property="og:description" content="给杯子换个背景，再给标题留点位置。附练习原图和两段提示词。">
+  <meta property="og:image" content="https://16871233.github.io/linkagi-api-starter/assets/playground/orange-mug.webp">
+  <meta property="og:url" content="https://16871233.github.io/linkagi-api-starter/playground.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="site.css?v=20261009">
+  <link rel="stylesheet" href="playground.css">
+  <script src="playground.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="wrap header">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">L</span> LinkAGI <span class="subbrand">/ API Starter</span></a>
+  <nav aria-label="主导航"><a href="#price">出图价格</a><a href="./#trial">体验额度</a><a href="https://api.linktoagi.com/playground">游乐场 ↗</a></nav>
+</header>
+<main id="main" class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">GPT IMAGE &nbsp; / &nbsp; 图生图练习</p>
+      <h1>换个背景，<br>再给标题留个位置。</h1>
+      <p class="lead">第一张图的颜色刚好，想再挪一下杯子？点图片下面的<strong>「用作参考图」</strong>，就能从这一版接着改。直接发下一句话，模型看不到刚才的图。</p>
+      <div class="actions"><a class="button primary" href="assets/playground/orange-mug.webp" download="orange-mug.webp">下载练习原图 ↓</a><a class="button" href="https://api.linktoagi.com/playground" target="_blank" rel="noopener">打开游乐场 ↗</a></div>
+      <p class="quiet">原图和提示词可免费使用。出图需要登录并有可用额度，<a href="#price">按请求计费</a>。本站不对中国大陆用户开放。</p>
+    </div>
+    <figure><img src="assets/playground/orange-mug.webp" alt="练习原图，木桌上的蓝杯子，杯把朝右，橘子上有两片叶子" width="1024" height="1024" fetchpriority="high"><figcaption>练习原图 · 1024 × 1024 · WebP</figcaption></figure>
+  </div>
+  <section class="section step">
+    <div>
+      <p class="eyebrow">01 &nbsp; / &nbsp; 换背景</p>
+      <h2>先看输入框里有没有杯子</h2>
+      <p>登录<a href="https://api.linktoagi.com/playground" target="_blank" rel="noopener">游乐场</a>，在模型选择器里找 <strong>Codex ｜Image</strong> 分组，选 <code>gpt-image-2.5-flare</code>。点「添加参考图」，选刚下载的蓝杯子。电脑上也可以拖入或粘贴图片。</p>
+      <p>等输入框上方出现蓝杯子的缩略图，再发这句话。</p>
+      <blockquote id="first">把米黄色背景和木桌换成浅绿色的纯色背景，杯底留一点淡淡的影子。蓝杯子保持原样，杯把朝右，正面那颗橘子和两片叶子都保留。</blockquote>
+      <button type="button" class="button copy" data-for="first" hidden>复制第一句</button>
+      <p>出图后看一眼杯把的方向和橘子上的叶子。要是这两个细节变了，重新放入原图再改，免得下一轮沿用错的细节。</p>
+    </div>
+    <figure><img src="assets/playground/add.png" alt="图片生成界面中央的蓝色加号按钮为添加参考图" width="390" height="221"><figcaption>手机界面 · 选好图像模型后显示「添加参考图」</figcaption></figure>
+  </section>
+  <section class="section step">
+    <div>
+      <p class="eyebrow">02 &nbsp; / &nbsp; 留出空白</p>
+      <h2>挑中你喜欢的那一版</h2>
+      <p>在那张图下面点「用作参考图」。输入框上方会多一张图，确认缩略图里是刚刚换好的浅绿背景，再发第二句。</p>
+      <blockquote id="second">沿用这张图的浅绿色背景。把杯子缩小一点，挪到画面右边，左边留出三分之一的空白给我后面放标题。不要加字。</blockquote>
+      <button type="button" class="button copy" data-for="second" hidden>复制第二句</button>
+      <p>看中哪一版就点「下载」。刷新或离开页面后，历史记录里不会保留这些图片。</p>
+    </div>
+    <figure><img src="assets/playground/reuse.png" alt="结果图下面并排的下载和用作参考图按钮" width="390" height="102"><figcaption>手机界面 · 「用作参考图」就在「下载」旁边</figcaption></figure>
+  </section>
+  <section id="price" class="section step">
+    <div>
+      <p class="eyebrow">03 &nbsp; / &nbsp; 费用</p>
+      <h2>两轮各发一次，花多少钱？</h2>
+      <p>如果两次都选上面的 2.5 Flare，按 12 月 22 日的标价算，一共 <strong>0.08 元</strong>。继续改图会另发一次请求。最新价格见<a href="https://api.linktoagi.com/pricing">模型广场</a>，实际扣费看<a href="https://api.linktoagi.com/usage-logs/common">使用日志</a>。</p>
+      <p>支持 PNG、JPEG、WebP，单次最多 16 张，合计 20 MB。每轮只会带上本次选中的图片。这里的蓝杯子是练习素材，截图演示按钮位置，实际生成结果会有差别。</p>
+    </div>
+    <table>
+      <caption>Codex ｜Image &nbsp; · &nbsp; 2026 年 12 月 22 日</caption>
+      <thead><tr><th scope="col">型号</th><th scope="col">每次请求</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2.5 Flare / Sunburst</th><td>¥0.04</td></tr>
+        <tr><th scope="row">2.6 Flare / Sunburst</th><td>¥0.06</td></tr>
+        <tr><th scope="row">gpt-image-2</th><td>¥0.08</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="footer-cta"><h2>拿蓝杯子试一张</h2><p>新用户可<a href="./#trial">查看 5 元体验额度申请步骤</a>，客服核对后发放。本站不对中国大陆用户开放。</p><div class="actions"><a class="button primary" href="https://api.linktoagi.com/playground">去游乐场 ↗</a><a class="button" href="https://api.linktoagi.com/sign-up">注册 LinkAGI</a></div></section>
+</main>
+<footer class="wrap footer"><p>LinkAGI · 2026 年 12 月 22 日</p><nav aria-label="更多资料"><a href="./">接入导航</a><a href="reports.html">历史日志与检测报告</a><a href="https://docs.linktoagi.com/about.html#support">联系客服</a></nav></footer>
+</body>
+</html>
