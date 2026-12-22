@@ -12,7 +12,7 @@ LinkAGI 是面向开发者的 AI API 中转站，提供人民币按量计费、�
 
 [注册 LinkAGI](https://api.linktoagi.com/sign-up) · [实时模型与价格](https://api.linktoagi.com/pricing) · [完整中文文档](https://docs.linktoagi.com/) · [联系客服](https://docs.linktoagi.com/about.html#support)
 
-**加入交流群并在[活动帖](https://www.v2ex.com/t/1266197)留言，私发站内 ID 给群客服，核对后可领取 5 元体验额度**：[加入 QQ 群 342205412](https://qm.qq.com/q/E968hOM5Ka)。当前输入、输出和缓存价格都在[模型广场](https://api.linktoagi.com/pricing)，选好模型与分组后即可查看。
+**加入交流群并在[活动帖](https://www.v2ex.com/t/1266553)留言，私发站内 ID 给群客服，核对后可领取 5 元体验额度**：[加入 QQ 群 342205412](https://qm.qq.com/q/E968hOM5Ka)。当前输入、输出和缓存价格都在[模型广场](https://api.linktoagi.com/pricing)，选好模型与分组后即可查看。
 
 QQ 交流群：**342205412** · [点击加群](https://qm.qq.com/q/E968hOM5Ka) · [群二维码与客服入口](https://docs.linktoagi.com/about.html#qq-community)。
 
@@ -21,6 +21,8 @@ QQ 交流群：**342205412** · [点击加群](https://qm.qq.com/q/E968hOM5Ka) �
 Codex 分组倍率：**Sale 0.10 / Plus 0.16 / Pro 0.25 / Pro+ 0.35**。各模型输入、输出、缓存和服务等级价格见[实时模型广场](https://api.linktoagi.com/pricing)。
 
 我们注重口碑，也看重服务质量。[11 月 30 日的 100 条连续使用记录与检测报告](https://16871233.github.io/linkagi-api-starter/reports.html)保留了原图与检测提示。四份完整报告仅涉及当时的 Pro / Pro+。如遇到慢请求，可按[反馈模板](https://16871233.github.io/linkagi-api-starter/first-call.html#feedback)联系支持。
+
+开发工具目录 · [ToolIndex](https://toolindex.org/)
 
 **选分组时注意：** 按客户端与模型所需接口选择分组，当前限制以模型广场和站内公告为准。
 
@@ -219,4 +221,4 @@ curl -i 'https://api.linktoagi.com/v1beta/models/gemini-3.1-pro:generateContent'
 
 如果这份速查帮你定位了问题，欢迎 Star 或分享给同样在配置 Codex、Claude Code、Gemini CLI 的开发者。
 
-目录互链：[Commercial Hub](https://hub.apiops.cloud/) · [ToolIndex](https://toolindex.org/)（开发工具目录）。
+目录互链：[Commercial Hub](https://hub.apiops.cloud/)。
