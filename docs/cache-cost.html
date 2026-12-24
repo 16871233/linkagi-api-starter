@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex 缓存费用计算器 · GPT-6.3 Astra / 6.2 Sol / 6.2 Astra | LinkAGI</title>
+<meta name="description" content="输入相同，90% 读缓存能省多少钱？用 LinkAGI Pro 和 Pro+ 分组的单价，分别计算普通输入、缓存读取与输出费用。免登录，无需上传日志。">
+<link rel="canonical" href="https://16871233.github.io/linkagi-api-starter/cache-cost.html">
+<meta property="og:title" content="同一笔请求，90% 的输入读缓存能省多少？">
+<meta property="og:description" content="改一改输出长度，看看为什么缓存率相同，账单也会不同。LinkAGI 公开计算器。">
+<meta property="og:url" content="https://16871233.github.io/linkagi-api-starter/cache-cost.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="site.css?v=20261009">
+<link rel="stylesheet" href="cache-cost.css">
+<script src="cache-cost.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到计算器</a>
+<header class="wrap header">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">L</span> LinkAGI <span class="subbrand">/ API Starter</span></a>
+  <nav aria-label="主导航"><a href="https://api.linktoagi.com/pricing">模型广场 ↗</a><a href="./#trial">领 5 元体验</a></nav>
+</header>
+<main id="main" class="wrap">
+  <p class="eyebrow">CODEX &nbsp; / &nbsp; 缓存费用计算器</p>
+  <h1>读了缓存，这次能省多少？</h1>
+  <p class="hint">同样输入 10 万个 Token，试着把输出从 1,000 改到 10,000。所有数字只在本地计算，无需登录或填写密钥。</p>
+  <noscript>启用 JavaScript 可以更改用量。下方保留了示例的完整算式。</noscript>
+  <div class="sheet" id="sheet" hidden>
+    <div class="inputs">
+      <div class="row">
+        <label>模型<select id="model"><option value="astra">GPT-6.3 Astra</option><option value="astra62">GPT-6.2 Astra</option><option value="sol">GPT-6.2 Sol</option></select></label>
+        <label>分组<select id="group"><option value="25">Pro · 0.25×</option><option value="35">Pro+ · 0.35×</option></select></label>
+      </div>
+      <div class="row">
+        <label>总输入（含读缓存）<input type="text" inputmode="numeric" id="total" value="100000" maxlength="12"></label>
+        <label>输出 Token<input type="text" inputmode="numeric" id="out" value="1000" maxlength="12"></label>
+      </div>
+      <label class="slider">输入中读缓存的比例 <strong id="percent">90%</strong><input type="range" min="0" max="100" value="90" id="share" aria-label="读缓存比例（百分比）"></label>
+      <div class="examples"><button type="button" id="more">试试输出 10,000</button><button type="button" id="reset">还原示例</button></div>
+      <p id="problem" role="alert" hidden></p>
+    </div>
+    <section class="result" aria-label="估算结果" id="result">
+      <div class="topline">本次估算（元）<span id="tier"></span></div>
+      <output id="amount" aria-live="polite"></output>
+      <div id="diff"></div>
+      <div class="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+      <dl id="pieces"></dl>
+    </section>
+  </div>
+  <div class="notes">
+    <section><h2>为什么读了 90%，费用没少九成？</h2>
+      <p>以 GPT-6.3 Astra 的 Pro 组为例。10 万输入里，9 万读了缓存，1 万按普通输入收费。加上 1,000 个输出 Token，这一笔约为 <b>¥0.039</b>。</p>
+      <p class="math">普通输入 ¥0.020 ＋ 缓存读取 ¥0.009 ＋ 输出 ¥0.010</p>
+      <p>如果输出加到 1 万，光是输出就要 ¥0.10。输入还是那 10 万，整笔变成了 <b>¥0.129</b>。这两笔都是按标价举例。</p>
+    </section>
+    <section><h2>怎么算的</h2>
+      <p>按 <a href="https://api.linktoagi.com/pricing">2026 年 12 月 24 日的模型广场报价</a>估算，单价已含分组倍率。总输入达到 272,000 Token 时，整笔切换到超长文本档。读缓存数量按比例四舍五入到整数。</p>
+      <p>只算单次文本请求，假设没有缓存写入、额外工具费或折扣。未校验模型是否接受该长度。具体以<a href="https://api.linktoagi.com/usage-logs/common">使用日志</a>为准。</p>
+    </section>
+  </div>
+  <section class="end"><h2>在 LinkAGI 接入 Codex</h2>
+    <p>LinkAGI 是按量付费的第三方 API 中转站，不对中国大陆用户开放。新用户注册后进 QQ 群，在活动帖留言，再私发站内 ID 给群客服，核对后可领 5 元体验额度。</p>
+    <div class="actions"><a class="button primary" href="./#trial">查看活动和群号</a><a class="button" href="https://api.linktoagi.com/sign-up">注册 LinkAGI ↗</a><a class="button" href="first-call.html">首次调用指南</a></div>
+  </section>
+</main>
+<footer class="wrap footer"><p>LinkAGI 运营方维护 · 2026-12-24</p><nav><a href="gpt-groups.html">分组说明</a><a href="reports.html">历史检测报告</a><a href="en.html">English</a></nav></footer>
+</body>
+</html>

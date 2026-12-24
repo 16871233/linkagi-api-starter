@@ -4,6 +4,8 @@
 
 LinkAGI 是面向开发者的 AI API 中转站，提供人民币按量计费、独立 API Key、模型与分组选择，以及逐次调用日志。这个仓库放接入说明、请求样例和排错工具，由 LinkAGI 运营方维护。
 
+**[Codex 缓存费用计算器](https://16871233.github.io/linkagi-api-starter/cache-cost.html)** · 10 万输入，9 万读缓存。改一下输出长度，比较 Pro 和 Pro+ 的单次预估费用。无需登录。
+
 **[图生图练习](https://16871233.github.io/linkagi-api-starter/playground.html)** · 下载一张蓝杯子的插画，给它换个背景，再点「用作参考图」继续改。附两段提示词和手机操作截图。游乐场按请求计费。
 
 **[打开在线接入导航](https://16871233.github.io/linkagi-api-starter/)**：复制客户端地址、查看首次调用步骤、估算 Token 费用。
