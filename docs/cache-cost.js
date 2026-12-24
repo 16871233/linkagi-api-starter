@@ -17,9 +17,11 @@ function estimate(model, group, total, out, share) {
 
 function mount() {
   const byId = id => document.getElementById(id);
-  const money = n => '¥' + (n/1e9).toLocaleString('zh-CN', {minimumFractionDigits: 2, maximumFractionDigits: 9});
+  const en = document.documentElement.lang === 'en';
+  const locale = en ? 'en-US' : 'zh-CN';
+  const money = n => '¥' + (n/1e9).toLocaleString(locale, {minimumFractionDigits: 2, maximumFractionDigits: 9});
   const bars = byId('result').querySelectorAll('.meter i');
-  const types = ['普通输入', '读缓存', '输出'];
+  const types = en ? ['Uncached input', 'Cached input', 'Output'] : ['普通输入', '读缓存', '输出'];
   function update() {
     const share = Number(byId('share').value);
     byId('percent').textContent = share + '%';
@@ -28,21 +30,26 @@ function mount() {
     byId('result').hidden = invalid;
     byId('problem').hidden = !invalid;
     if (invalid) {
-      byId('problem').textContent = '总输入填 1 至 1,000,000 的整数，输出可以为 0。请直接填数字，不加逗号。';
+      byId('problem').textContent = en
+        ? 'Enter whole numbers without commas. Input must be 1 to 1,000,000 and output 0 to 1,000,000.'
+        : '总输入填 1 至 1,000,000 的整数，输出填 0 至 1,000,000 的整数。请直接填数字，不加逗号。';
       return;
     }
     const calc = estimate(byId('model').value, Number(byId('group').value), Number(raw[0]), Number(raw[1]), share);
-    byId('tier').textContent = calc.long ? '超长文本档' : '标准档';
+    byId('tier').textContent = calc.long ? (en ? 'Long context' : '超长文本档') : (en ? 'Standard' : '标准档');
     byId('amount').textContent = money(calc.sum);
-    byId('diff').textContent = '不读缓存 ' + money(calc.baseline) + '，节省 ' + ((1-calc.sum/calc.baseline)*100).toFixed(1) + '%';
+    const saved = ((1-calc.sum/calc.baseline)*100).toFixed(1) + '%';
+    byId('diff').textContent = en
+      ? 'Without cache reads ' + money(calc.baseline) + ' · ' + saved + ' saved'
+      : '不读缓存 ' + money(calc.baseline) + '，节省 ' + saved;
     byId('pieces').replaceChildren();
     types.forEach((label, i) => {
       bars[i].style.width = 100*calc.pieces[i]/calc.sum + '%';
       const term = document.createElement('dt');
       const sub = document.createElement('small');
       const value = document.createElement('dd');
-      term.textContent = label + ' · ' + calc.counts[i].toLocaleString('zh-CN');
-      sub.textContent = '¥' + calc.units[i]/1000 + ' / 百万 Token';
+      term.textContent = label + ' · ' + calc.counts[i].toLocaleString(locale);
+      sub.textContent = '¥' + calc.units[i]/1000 + (en ? ' / 1M tokens' : ' / 百万 Token');
       term.append(sub);
       value.textContent = money(calc.pieces[i]);
       byId('pieces').append(term, value);

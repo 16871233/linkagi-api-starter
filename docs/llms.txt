@@ -18,7 +18,7 @@ Current Codex group multipliers are Sale 0.10, Plus 0.16, Pro 0.25 and Pro+ 0.35
 
 ## Integration resources
 
-- [Cache cost calculator](https://16871233.github.io/linkagi-api-starter/cache-cost.html) for Pro and Pro+ text requests using GPT-6.3 Astra, 6.2 Astra or 6.2 Sol. No login required. Example prices dated December 24, 2026.
+- [Cache cost calculator in English](https://16871233.github.io/linkagi-api-starter/cache-cost-en.html) and [中文计算器](https://16871233.github.io/linkagi-api-starter/cache-cost.html) for Pro and Pro+ text requests using GPT-6.3 Astra, 6.2 Astra or 6.2 Sol. No login required. Example prices dated December 24, 2026.
 
 - [Image editing walkthrough](https://16871233.github.io/linkagi-api-starter/playground.html): Download a reference image and follow two edits in the paid browser playground. Each round uses only the images selected for that request.
 

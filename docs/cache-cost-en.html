@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex token cost calculator for cached requests | LinkAGI</title>
+<meta name="description" content="Estimate cached input, uncached input and output costs in CNY for a single Codex request at LinkAGI Pro and Pro+ rates. Runs locally without logs or API keys.">
+<link rel="canonical" href="https://16871233.github.io/linkagi-api-starter/cache-cost-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://16871233.github.io/linkagi-api-starter/cache-cost.html">
+<link rel="alternate" hreflang="en" href="https://16871233.github.io/linkagi-api-starter/cache-cost-en.html">
+<meta property="og:title" content="How much does a cache hit save on a Codex request?">
+<meta property="og:description" content="Compare two output lengths with the same 90% cache hit rate. Free calculator using LinkAGI rates in CNY.">
+<meta property="og:url" content="https://16871233.github.io/linkagi-api-starter/cache-cost-en.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="site.css?v=20261009">
+<link rel="stylesheet" href="cache-cost.css">
+<script src="cache-cost.js?v=20261224b" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to calculator</a>
+<header class="wrap header">
+  <a class="brand" href="en.html"><span class="mark" aria-hidden="true">L</span> LinkAGI <span class="subbrand">/ API Starter</span></a>
+  <nav aria-label="Main"><a href="https://api.linktoagi.com/pricing">Live prices ↗</a><a href="cache-cost.html" lang="zh-CN">中文</a></nav>
+</header>
+<main id="main" class="wrap">
+  <p class="eyebrow">CODEX &nbsp; / &nbsp; LINKAGI TOKEN COST CALCULATOR</p>
+  <h1>How much does caching save?</h1>
+  <p class="hint">Start with 100,000 input tokens. Change the length of the reply and see which part of the bill changes. This free calculator runs in your browser. No account, API key or logs needed.</p>
+  <noscript>Enable JavaScript to change the numbers. The example below includes the full calculation.</noscript>
+  <div class="sheet" id="sheet" hidden>
+    <div class="inputs">
+      <div class="row">
+        <label>Model<select id="model"><option value="astra">GPT-6.3 Astra</option><option value="astra62">GPT-6.2 Astra</option><option value="sol">GPT-6.2 Sol</option></select></label>
+        <label>LinkAGI group<select id="group"><option value="25">Pro · 0.25×</option><option value="35">Pro+ · 0.35×</option></select></label>
+      </div>
+      <div class="row">
+        <label>Total input tokens<input type="text" inputmode="numeric" id="total" value="100000" maxlength="12"></label>
+        <label>Output tokens<input type="text" inputmode="numeric" id="out" value="1000" maxlength="12"></label>
+      </div>
+      <label class="slider">Share of input read from cache <strong id="percent">90%</strong><input type="range" min="0" max="100" value="90" id="share" aria-label="Cached share of total input in percent"></label>
+      <div class="examples"><button type="button" id="more">Try 10,000 output tokens</button><button type="button" id="reset">Reset</button></div>
+      <p id="problem" role="alert" hidden></p>
+    </div>
+    <section class="result" aria-label="Estimated cost" id="result">
+      <div class="topline">Cost per request (CNY)<span id="tier"></span></div>
+      <output id="amount" aria-live="polite"></output>
+      <div id="diff"></div>
+      <div class="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+      <dl id="pieces"></dl>
+    </section>
+  </div>
+  <div class="notes">
+    <section><h2>Why did the cost more than triple?</h2>
+      <p>Take GPT-6.3 Astra in the Pro group. Of the 100,000 input tokens, 90,000 come from the cache. With a 1,000-token reply, the estimate is <b>¥0.039</b>.</p>
+      <p class="math">¥0.020 uncached + ¥0.009 cached + ¥0.010 output</p>
+      <p>A 10,000-token reply alone costs ¥0.10. The same input still costs ¥0.029, bringing the total to <b>¥0.129</b>.</p>
+    </section>
+    <section><h2>Which rates apply?</h2>
+      <p>These <a href="https://api.linktoagi.com/pricing">LinkAGI rates</a> include the group multiplier and reflect prices on December 24, 2026. At 272,000 input tokens, long-context rates apply to the whole request. Include cached tokens in your input total. The calculator rounds the cached count to the nearest token.</p>
+      <p>The estimate covers one text request. It excludes cache writes, extra tool fees and discounts. Model limits still apply. See your <a href="https://api.linktoagi.com/usage-logs/common">usage log</a> for actual charges.</p>
+    </section>
+  </div>
+  <section class="end"><h2>Use LinkAGI with Codex</h2>
+    <p>LinkAGI is an independent, paid API gateway with a Chinese dashboard. The minimum top-up is CNY 5. The service is unavailable to users in mainland China.</p>
+    <div class="actions"><a class="button primary" href="en.html#resources">View setup examples</a><a class="button" href="https://api.linktoagi.com/sign-up">Create an account ↗</a></div>
+  </section>
+</main>
+<footer class="wrap footer"><p>Maintained by LinkAGI · December 24, 2026</p><nav><a href="en.html">How it works</a><a href="cache-cost.html" lang="zh-CN">中文计算器</a></nav></footer>
+</body>
+</html>
