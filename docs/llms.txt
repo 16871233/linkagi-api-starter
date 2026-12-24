@@ -2,7 +2,7 @@
 
 > LinkAGI is an operator-maintained, Chinese-language AI API relay with CNY usage-based billing. This site provides its API starter resources and setup guide.
 
-Users can create separate API keys for projects, select a model and group, and inspect per-request token usage and charges. Current model availability and pricing are published in the model marketplace. The service is not available to users in mainland China. Minimum top-up: CNY 5. New users can join QQ group 342205412 and comment on the promotion post at https://www.v2ex.com/t/1266553 and send their account ID privately to group support to request CNY 5 in manually verified trial credit.
+Users can create separate API keys for projects, select a model and group, and inspect per-request token usage and charges. Current model availability and pricing are published in the model marketplace. The service is not available to users in mainland China. Minimum top-up: CNY 5. New users can join QQ group 342205412 and comment on the promotion post at https://www.v2ex.com/t/1267198 and send their account ID privately to group support to request CNY 5 in manually verified trial credit.
 
 ## Product and account
 
@@ -12,7 +12,7 @@ Users can create separate API keys for projects, select a model and group, and i
 - [Sign up](https://api.linktoagi.com/sign-up): Create an account.
 - [Models and pricing](https://api.linktoagi.com/pricing): Current models, groups and prices.
 - [Support](https://docs.linktoagi.com/about.html#support): Customer support and trial requests.
-- [Trial contact guide](https://16871233.github.io/linkagi-api-starter/#trial): Customer support QR code, business email and QQ group 342205412.
+- [Trial contact guide](https://16871233.github.io/linkagi-api-starter/#trial): QQ group 342205412, group QR code and business email.
 
 Current Codex group multipliers are Sale 0.10, Plus 0.16, Pro 0.25 and Pro+ 0.35. Model input, output, cache and service-tier prices are listed in the live model marketplace.
 

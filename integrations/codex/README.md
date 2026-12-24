@@ -6,7 +6,7 @@
 
 [注册 LinkAGI](https://api.linktoagi.com/sign-up) · [查看模型和价格](https://api.linktoagi.com/pricing) · [领取 5 元体验额度](https://16871233.github.io/linkagi-api-starter/#trial)
 
-新用户加入 QQ 群 **342205412**，并在[活动帖](https://www.v2ex.com/t/1266553)留言，私发站内 ID 给群客服，核对后可领取 **5 元站内 API 体验额度**。
+新用户加入 QQ 群 **342205412**，并在[活动帖](https://www.v2ex.com/t/1267198)留言，私发站内 ID 给群客服，核对后可领取 **5 元站内 API 体验额度**。
 
 ## 先选分组
 
