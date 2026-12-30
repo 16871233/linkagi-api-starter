@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型分组速查 · LinkAGI API Starter</title>
+<meta name="description" content="查 LinkAGI 模型分组。选一个模型看可用组，选两个找共同分组。免登录，不需要 API Key。">
+<link rel="canonical" href="https://16871233.github.io/linkagi-api-starter/model-groups.html">
+<link rel="alternate" hreflang="zh-CN" href="https://16871233.github.io/linkagi-api-starter/model-groups.html">
+<link rel="alternate" hreflang="en" href="https://16871233.github.io/linkagi-api-starter/model-groups-en.html">
+<link rel="stylesheet" href="site.css?v=20261009">
+<link rel="stylesheet" href="model-groups.css?v=1230">
+</head>
+<body>
+<header class="wrap header"><a class="brand" href="./"><span class="mark">L</span> LinkAGI</a>
+<nav><a href="./">接入说明</a><a id="lang" href="model-groups-en.html" lang="en">English</a></nav></header>
+<main class="wrap">
+<div class="top">
+<p class="eyebrow">模型分组速查 &nbsp; / &nbsp; 62 个模型</p>
+<h1>两个模型，能共用一把 Key 吗？</h1>
+<p class="sub">按名称筛选，然后从列表里选择。查询在本机完成，无需填写密钥。</p>
+</div>
+<div class="examples"><span>试一组</span>
+<button type="button" data-models="gpt-6.3-astra,gpt-6.2-sol">Astra + Sol</button>
+<button type="button" data-models="gpt-6.3-astra,gpt-image-2">写代码 + 画图</button>
+<button type="button" data-models="deepseek-v4.1-flash,">DeepSeek</button></div>
+<div class="board">
+<section class="controls" aria-label="选择模型">
+<div class="pick">
+<label for="sel0"><span class="num">01</span> 第一个模型</label>
+<input type="search" id="find0" aria-label="筛选模型 1" autocomplete="off" spellcheck="false" placeholder="输入关键词筛选，如 astra">
+<select id="sel0"></select>
+</div><div class="pick">
+<label for="sel1"><span class="num">02</span> 第二个模型（可选）</label>
+<input type="search" id="find1" aria-label="筛选模型 2" autocomplete="off" spellcheck="false" placeholder="输入关键词筛选，如 astra">
+<select id="sel1"></select>
+</div>
+<div class="bar"><button id="share" type="button">复制这组查询链接</button>
+<button id="reset" type="button">重置</button></div>
+<output id="feedback"></output>
+</section>
+<section class="answer" aria-live="polite" aria-atomic="true">
+<p class="eyebrow">分组结果</p>
+<noscript>请启用 JavaScript，或直接打开模型广场。</noscript>
+<div id="result"></div>
+</section>
+</div>
+<aside><strong>如何使用</strong>
+<p>创建 Key 时，选上面列出的一个分组。客户端能否调用，还取决于接口、账号权限和 Key 的模型白名单。ClaudeCode-Max 仅限 Claude Code；Max-C 可外接。</p>
+<p>数据来自 2026 年 12 月 30 日公开模型广场，分组可能会调整。这里不测试线路状态。 <a href="https://api.linktoagi.com/pricing">核对最新价格与限制 ↗</a></p></aside>
+<section class="next"><div><h2>新用户可申请 5 元体验额度</h2>
+<p>注册后加入 QQ 群 342205412，在活动帖留言，再将站内 ID 私发给群客服。核对后发放。</p>
+<p>LinkAGI 按量收费，不对中国大陆用户开放。</p></div>
+<div class="actions"><a class="button primary" href="https://api.linktoagi.com/sign-up">注册 LinkAGI</a><a class="button" href="./#trial">查看领取步骤</a><a class="button" href="https://api.linktoagi.com/keys">创建 Key</a></div></section>
+</main>
+<footer class="wrap footer"><p>LinkAGI API Starter · 12 月 30 日模型广场快照</p><nav><a href="./">接入说明</a><a href="https://api.linktoagi.com">LinkAGI ↗</a></nav></footer>
+<script id="catalog" type="application/json">{"claude-3-5-haiku-20241022": ["ClaudeCode-Kiro逆向"], "claude-3-5-sonnet-20240620": ["ClaudeCode-Kiro逆向"], "claude-3-5-sonnet-20241022": ["ClaudeCode-Kiro逆向"], "claude-3-7-sonnet-20250219": ["ClaudeCode-Kiro逆向"], "claude-fable-5": ["ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-fable-5-1": ["ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-fable-5-2": ["ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-haiku-4-5": ["ClaudeCode-Kiro逆向", "ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-haiku-4-5-20251001": ["ClaudeCode-Kiro逆向", "ClaudeCode-Max-C"], "claude-haiku-4.5": ["ClaudeCode-Kiro逆向"], "claude-haiku-5-5": ["ClaudeCode-Kiro逆向", "ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-opus-4-1-20250805": ["ClaudeCode-Kiro逆向"], "claude-opus-4-20250514": ["ClaudeCode-Kiro逆向"], "claude-opus-4-5": ["ClaudeCode-Kiro逆向", "ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-opus-4-5-20251101": ["ClaudeCode-Kiro逆向", "ClaudeCode-Max-C"], "claude-opus-4-6": ["ClaudeCode-Kiro逆向", "ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-opus-4-7": ["ClaudeCode-Kiro逆向", "ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-opus-4-8": ["ClaudeCode-Kiro逆向", "ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-opus-4.5": ["ClaudeCode-Kiro逆向"], "claude-opus-4.6": ["ClaudeCode-Kiro逆向"], "claude-opus-4.7": ["ClaudeCode-Kiro逆向"], "claude-opus-4.8": ["ClaudeCode-Kiro逆向"], "claude-opus-5": ["ClaudeCode-Kiro逆向", "ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-opus-5-5": ["ClaudeCode-Kiro逆向", "ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-opus-5-6": ["ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-opus-5-kiro": ["ClaudeCode-Kiro逆向"], "claude-sonnet-4-20250514": ["ClaudeCode-Kiro逆向"], "claude-sonnet-4-5": ["ClaudeCode-Kiro逆向"], "claude-sonnet-4-5-20250929": ["ClaudeCode-Kiro逆向"], "claude-sonnet-4-6": ["ClaudeCode-Kiro逆向", "ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-sonnet-4.5": ["ClaudeCode-Kiro逆向"], "claude-sonnet-4.6": ["ClaudeCode-Kiro逆向"], "claude-sonnet-5": ["ClaudeCode-Kiro逆向", "ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-sonnet-5-5": ["ClaudeCode-Kiro逆向", "ClaudeCode-Max", "ClaudeCode-Max-C"], "claude-sonnet-5-6": ["ClaudeCode-Max", "ClaudeCode-Max-C"], "codex-auto-review": ["Codex | Pro+号池", "Codex | Pro号池"], "composer-2.5": ["Grok"], "deepseek-v4-pro-0813": ["DeepSeek"], "deepseek-v4.1-flash": ["DeepSeek"], "deepseek-v4.1-flash-1017": ["DeepSeek"], "deepseek-v4.1-flash-1214": ["DeepSeek"], "gemini-3.8-flash": ["Gemini"], "gemini-4-hydrogen": ["Gemini"], "gemini-4-neon": ["Gemini"], "gpt-5.6": ["Codex | Pro号池"], "gpt-5.6-sol": ["Codex | Pro号池"], "gpt-5.6-terra": ["Codex | Pro号池"], "gpt-6-astra": ["Codex | Plus号池", "Codex | Pro+号池", "Codex | Pro号池", "Codex | Sale号池"], "gpt-6-sol": ["Codex | Plus号池", "Codex | Pro+号池", "Codex | Pro号池"], "gpt-6.1-sol": ["Codex | Plus号池", "Codex | Pro+号池", "Codex | Pro号池"], "gpt-6.1-terra": ["Codex | Plus号池", "Codex | Pro号池"], "gpt-6.2-astra": ["Codex | Plus号池", "Codex | Pro+号池", "Codex | Pro号池", "Codex | Sale号池"], "gpt-6.2-sol": ["Codex | Plus号池", "Codex | Pro+号池", "Codex | Pro号池"], "gpt-6.3-astra": ["Codex | Plus号池", "Codex | Pro+号池", "Codex | Pro号池", "Codex | Sale号池"], "gpt-image-2": ["Codex ｜Image"], "gpt-image-2.5-flare": ["Codex ｜Image"], "gpt-image-2.5-sunburst": ["Codex ｜Image"], "gpt-image-2.6-flare": ["Codex ｜Image"], "gpt-image-2.6-sunburst": ["Codex ｜Image"], "grok-4.5": ["Grok"], "grok-4.6": ["Grok"], "grok-4.7": ["Grok"]}</script>
+<script src="model-groups.js?v=1230"></script>
+</body>
+</html>

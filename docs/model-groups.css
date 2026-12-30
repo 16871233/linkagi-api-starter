@@ -1,0 +1,46 @@
+.wrap{max-width:1060px}
+.header{flex-wrap:wrap}
+.top{padding:48px 0 12px}
+h1{font-size:clamp(34px,5.1vw,55px);margin:0 0 16px;letter-spacing:-.04em;text-wrap:balance}
+.sub,aside p,.next p,.examples{color:#456158;font-size:15px}
+.examples,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.examples{margin:0 0 22px}
+.examples span{margin-right:8px;font-size:13px}
+button{background:white;border:1px solid #c4d5cb;padding:9px 14px;color:#184f45;font-size:14px;font-weight:600;border-radius:9px}
+button:hover{border-color:#368170}
+button[aria-pressed=true]{background:#134d43;color:white}
+button:disabled{opacity:.55;cursor:default}
+.board{display:grid;grid-template-columns:1fr 1.1fr;border-radius:20px;border:1px solid #d4e0d7;background:white;overflow:hidden}
+.controls,.answer{padding:32px;min-width:0}
+label{font-weight:650;font-size:15px}
+.num{display:inline-block;color:var(--muted);font-size:13px;margin-right:9px;font-variant-numeric:tabular-nums}
+input,select{display:block;width:100%;min-width:0;color:#16352e;font:inherit;font-size:16px;border:1px solid #becfc5;background:#fff;border-radius:8px;margin-top:8px;padding:10px 12px;height:47px}
+input::placeholder{color:#657871;font-size:14px}
+select{font-family:ui-monospace,'SFMono-Regular',monospace;font-size:14px;background:#f6f9f5}
+.pick+.pick,.bar{margin-top:20px}
+#reset{border-color:transparent}
+output{display:block;font-size:13px;color:var(--muted)}
+output:not(:empty){margin-top:10px}
+.answer{background:#e4f2e7;overflow-wrap:anywhere}
+code{display:block;color:#34534a;font-size:14px;line-height:1.5}
+ul{list-style:none;padding:0;margin:13px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+li{font-size:15px;padding:8px 12px;border-radius:8px;background:#fff;color:#11493f;font-weight:600;border:1px solid #c8decf}
+.answer p:not(.eyebrow){color:#39594e;font-size:15px}
+aside{padding:25px 0}
+aside p,.next p{margin:6px 0}
+.next{border-top:1px solid var(--line);padding:28px 0 36px}
+.next h2{font-size:24px}
+.next .actions{margin-top:18px}
+@media(max-width:720px){
+  .board{grid-template-columns:minmax(0,1fr)}
+  .controls,.answer{padding:20px}
+  .top{padding-top:26px}
+  .top p{margin:0 0 12px}
+  .examples span{display:none}
+  button{padding:10px;font-size:13px}
+  .examples{margin-bottom:12px}
+  select{font-size:13px}
+  .bar,.pick+.pick{margin-top:12px}
+  .actions a{flex:auto}
+  .answer h2{font-size:24px}
+}

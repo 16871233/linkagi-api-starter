@@ -47,7 +47,7 @@
       <p class="eyebrow">从到账到调用记录</p>
       <h2>按这个顺序检查。</h2>
       <ol class="steps">
-        <li><h3>选好模型和分组</h3><p>打开<a href="https://api.linktoagi.com/pricing">模型广场</a>，复制完整模型名，核对接口类型、分组和客户端限制。Codex 分组倍率为 Sale 0.10 / Plus 0.16 / Pro 0.25 / Pro+ 0.35；倍率不是一条请求的价格，输入、输出、缓存和服务等级要分别看。</p><p><a href="gpt-groups.html">查看分组与价格说明 →</a></p></li>
+        <li><h3>选好模型和分组</h3><p>打开<a href="https://api.linktoagi.com/pricing">模型广场</a>，复制完整模型名，核对接口类型、分组和客户端限制。Codex 分组倍率为 Sale 0.10 / Plus 0.16 / Pro 0.25 / Pro+ 0.35；倍率不是一条请求的价格，输入、输出、缓存和服务等级要分别看。</p><p><a href="model-groups.html">查一个模型可用的组，或对比两个模型 →</a></p><p><a href="gpt-groups.html">查看分组与价格说明 →</a></p></li>
         <li><h3>创建一把单独测试的 Key</h3><p>在<a href="https://api.linktoagi.com/keys">API 密钥</a>中选择对应分组，并核对 Key 的可用额度、有效期和模型范围。Key 的额度上限与账号余额需要同时满足调用要求。不要把 Key 发到帖子、群聊或本页。</p></li>
         <li><h3>按正在使用的客户端配置</h3><p>先打开对应教程，填入地址、自己的 Key 和完整模型名。不要把不同客户端的地址格式混用；修改配置后，确认当前客户端会话实际读到了新设置。</p><div class="actions"><a class="button" href="https://docs.linktoagi.com/codex-api.html">Codex 教程</a><a class="button" href="https://docs.linktoagi.com/claude-code-api.html">Claude Code 参考</a><a class="button" href="https://docs.linktoagi.com/gemini-cli-api.html">Gemini CLI 参考</a><a class="button" href="https://docs.linktoagi.com/">其他接入文档</a></div><p class="quiet">Claude Code、Gemini CLI 的链接提供配置参考，不代表完整客户端流程已由本页实测。模型列表可读取，也不代表工具调用、长会话等功能都已验证。</p></li>
         <li><h3>发送一条短请求，核对日志</h3><p>先让模型“只回复：接入成功”。关闭自动循环、批量任务，暂时去掉图片、工具调用和超长历史。收到回复后，打开<a href="https://api.linktoagi.com/usage-logs/common">使用日志</a>，按时间核对模型、状态、Token 和扣费，再用一个小任务检查你真正需要的功能。</p><p>客户端超时后先查日志，避免重复执行。基础调用成功，也不代表后续每种任务都兼容。</p></li>
