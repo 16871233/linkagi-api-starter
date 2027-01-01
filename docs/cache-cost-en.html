@@ -25,13 +25,13 @@
 <main id="main" class="wrap">
   <p class="eyebrow">CODEX &nbsp; / &nbsp; LINKAGI TOKEN COST CALCULATOR</p>
   <h1>How much does caching save?</h1>
-  <p class="hint">Start with 100,000 input tokens. Change the length of the reply and see which part of the bill changes. This free calculator runs in your browser. No account, API key or logs needed.</p>
+  <p class="hint">January 1, 2027 rates: Pro 0.15× (New Year offer), Pro+ 0.35×. Change the reply length to see the difference. No login or API key needed.</p>
   <noscript>Enable JavaScript to change the numbers. The example below includes the full calculation.</noscript>
   <div class="sheet" id="sheet" hidden>
     <div class="inputs">
       <div class="row">
         <label>Model<select id="model"><option value="astra">GPT-6.3 Astra</option><option value="astra62">GPT-6.2 Astra</option><option value="sol">GPT-6.2 Sol</option></select></label>
-        <label>LinkAGI group<select id="group"><option value="25">Pro · 0.25×</option><option value="35">Pro+ · 0.35×</option></select></label>
+        <label>LinkAGI group<select id="group"><option value="15">Pro · 0.15×</option><option value="35">Pro+ · 0.35×</option></select></label>
       </div>
       <div class="row">
         <label>Total input tokens<input type="text" inputmode="numeric" id="total" value="100000" maxlength="12"></label>
@@ -51,12 +51,12 @@
   </div>
   <div class="notes">
     <section><h2>Why did the cost more than triple?</h2>
-      <p>Take GPT-6.3 Astra in the Pro group. Of the 100,000 input tokens, 90,000 come from the cache. With a 1,000-token reply, the estimate is <b>¥0.039</b>.</p>
-      <p class="math">¥0.020 uncached + ¥0.009 cached + ¥0.010 output</p>
-      <p>A 10,000-token reply alone costs ¥0.10. The same input still costs ¥0.029, bringing the total to <b>¥0.129</b>.</p>
+      <p>Take GPT-6.3 Astra in the Pro group. Of the 100,000 input tokens, 90,000 come from the cache. With a 1,000-token reply, the estimate is <b>¥0.0234</b>.</p>
+      <p class="math">¥0.012 uncached + ¥0.0054 cached + ¥0.006 output</p>
+      <p>A 10,000-token reply alone costs ¥0.06. The same input still costs ¥0.0174, bringing the total to <b>¥0.0774</b>.</p>
     </section>
     <section><h2>Which rates apply?</h2>
-      <p>These <a href="https://api.linktoagi.com/pricing">LinkAGI rates</a> include the group multiplier and reflect prices on December 24, 2026. At 272,000 input tokens, long-context rates apply to the whole request. Include cached tokens in your input total. The calculator rounds the cached count to the nearest token.</p>
+      <p>These <a href="https://api.linktoagi.com/pricing">LinkAGI rates</a> include the group multiplier and reflect prices on January 1, 2027. At 272,000 input tokens, long-context rates apply to the whole request. Include cached tokens in your input total. The calculator rounds the cached count to the nearest token.</p>
       <p>The estimate covers one text request. It excludes cache writes, extra tool fees and discounts. Model limits still apply. See your <a href="https://api.linktoagi.com/usage-logs/common">usage log</a> for actual charges.</p>
     </section>
   </div>
@@ -65,6 +65,6 @@
     <div class="actions"><a class="button primary" href="en.html#resources">View setup examples</a><a class="button" href="https://api.linktoagi.com/sign-up">Create an account ↗</a></div>
   </section>
 </main>
-<footer class="wrap footer"><p>Maintained by LinkAGI · December 24, 2026</p><nav><a href="en.html">How it works</a><a href="cache-cost.html" lang="zh-CN">中文计算器</a></nav></footer>
+<footer class="wrap footer"><p>Maintained by LinkAGI · January 1, 2027</p><nav><a href="en.html">How it works</a><a href="cache-cost.html" lang="zh-CN">中文计算器</a></nav></footer>
 </body>
 </html>

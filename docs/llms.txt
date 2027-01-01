@@ -14,12 +14,12 @@ Users can create separate API keys for projects, select a model and group, and i
 - [Support](https://docs.linktoagi.com/about.html#support): Customer support and trial requests.
 - [Trial contact guide](https://16871233.github.io/linkagi-api-starter/#trial): QQ group 342205412, group QR code and business email.
 
-Current Codex group multipliers are Sale 0.10, Plus 0.16, Pro 0.25 and Pro+ 0.35. Model input, output, cache and service-tier prices are listed in the live model marketplace.
+January 1, 2027 New Year offer: Codex Sale 0.05 (Codex only), Plus 0.10, Pro 0.15. Pro+ remains 0.35. Some Sale and Plus models also adjust billable token counts. Model input, output, cache and service-tier prices are listed in the live model marketplace.
 
 ## Integration resources
 
-- [Model group finder](https://16871233.github.io/linkagi-api-starter/model-groups-en.html) · [中文分组速查](https://16871233.github.io/linkagi-api-starter/model-groups.html): compare two model IDs locally using the December 30, 2026 group list.
-- [Cache cost calculator in English](https://16871233.github.io/linkagi-api-starter/cache-cost-en.html) and [中文计算器](https://16871233.github.io/linkagi-api-starter/cache-cost.html) for Pro and Pro+ text requests using GPT-6.3 Astra, 6.2 Astra or 6.2 Sol. No login required. Example prices dated December 24, 2026.
+- [Model group finder](https://16871233.github.io/linkagi-api-starter/model-groups-en.html) · [中文分组速查](https://16871233.github.io/linkagi-api-starter/model-groups.html): compare two model IDs locally using the January 1, 2027 group list.
+- [Cache cost calculator in English](https://16871233.github.io/linkagi-api-starter/cache-cost-en.html) and [中文计算器](https://16871233.github.io/linkagi-api-starter/cache-cost.html) for Pro and Pro+ text requests using GPT-6.3 Astra, 6.2 Astra or 6.2 Sol. No login required. Example prices dated January 1, 2027.
 
 - [Image editing walkthrough](https://16871233.github.io/linkagi-api-starter/playground.html): Download a reference image and follow two edits in the paid browser playground. Each round uses only the images selected for that request.
 
@@ -30,7 +30,7 @@ Current Codex group multipliers are Sale 0.10, Plus 0.16, Pro 0.25 and Pro+ 0.35
 - [API error guide](https://16871233.github.io/linkagi-api-starter/api-errors.html): Troubleshoot authentication, model routing, rate limits and timeouts; includes client setup and trial links.
 
 - [Setup and token-cost calculator](https://16871233.github.io/linkagi-api-starter/): Client-specific base URLs, live pricing links and a local calculator.
-- [GPT group selection](https://16871233.github.io/linkagi-api-starter/gpt-groups.html): Sale 0.10, Plus 0.16, Pro 0.25 and Pro+ 0.35 group multipliers, live pricing and trial entry.
+- [GPT group selection](https://16871233.github.io/linkagi-api-starter/gpt-groups.html): New Year group multipliers as of January 1, 2027, live pricing and trial entry.
 - [Chinese documentation](https://docs.linktoagi.com/): Client configuration instructions.
 - [OpenAPI specification](https://raw.githubusercontent.com/16871233/linkagi-api-starter/main/openapi/linkagi.openapi.json): Starter request schema.
 - [Integration status](https://github.com/16871233/linkagi-api-starter/blob/main/INTEGRATION_STATUS.md): Scope and evidence of completed interface tests.

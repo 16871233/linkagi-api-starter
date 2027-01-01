@@ -4,11 +4,15 @@
 
 LinkAGI 是面向开发者的 AI API 中转站，提供人民币按量计费、独立 API Key、模型与分组选择，以及逐次调用日志。这个仓库放接入说明、请求样例和排错工具，由 LinkAGI 运营方维护。
 
+> **新年限时福利 · 2027 年 1 月 1 日**<br>
+> Codex 分组倍率：**Sale 0.05 / Plus 0.10 / Pro 0.15**。Sale 仅限 Codex。[查看分组与单价](https://api.linktoagi.com/pricing)<br>
+> 祝大家2027心想事成，万事如意！
+
 **[模型分组速查](https://16871233.github.io/linkagi-api-starter/model-groups.html)** · 选一个模型看可用分组，选两个查共同分组。无需登录或输入密钥。[Compare model groups in English](https://16871233.github.io/linkagi-api-starter/model-groups-en.html)
 
 **[Codex 缓存费用计算器](https://16871233.github.io/linkagi-api-starter/cache-cost.html)** · 10 万输入，9 万读缓存。改一下输出长度，比较 Pro 和 Pro+ 的单次预估费用。无需登录。
 
-**[下载离线版（中文）](https://github.com/16871233/linkagi-api-starter/releases/tag/cache-cost-20261224)** · 解压后用浏览器打开 HTML 文件。报价日期为 2026 年 12 月 24 日。
+**[下载双语离线工具包](https://16871233.github.io/linkagi-api-starter/downloads/linkagi-tools-20270101.zip)** · 含费用计算器和分组速查。解压后打开对应的 HTML 文件，数据为 2027 年 1 月 1 日快照。
 
 **[图生图练习](https://16871233.github.io/linkagi-api-starter/playground.html)** · 下载一张蓝杯子的插画，给它换个背景，再点「用作参考图」继续改。附两段提示词和手机操作截图。游乐场按请求计费。
 
@@ -24,7 +28,7 @@ QQ 交流群：**342205412** · [点击加群](https://qm.qq.com/q/E968hOM5Ka) �
 
 [<img src="docs/assets/qq-group.jpg" alt="LinkAGI QQ 交流群 342205412" width="200">](https://qm.qq.com/q/E968hOM5Ka)
 
-Codex 分组倍率：**Sale 0.10 / Plus 0.16 / Pro 0.25 / Pro+ 0.35**。各模型输入、输出、缓存和服务等级价格见[实时模型广场](https://api.linktoagi.com/pricing)。
+Pro+ 仍为 0.35。Sale 和 Plus 的部分模型还会换算计费用量，分组倍率不能直接当作单次请求的价格。各模型输入、输出、缓存和服务等级价格见[实时模型广场](https://api.linktoagi.com/pricing)。
 
 我们注重口碑，也看重服务质量。[11 月 30 日的 100 条连续使用记录与检测报告](https://16871233.github.io/linkagi-api-starter/reports.html)保留了原图与检测提示。四份完整报告仅涉及当时的 Pro / Pro+。如遇到慢请求，可按[反馈模板](https://16871233.github.io/linkagi-api-starter/first-call.html#feedback)联系支持。
 

@@ -25,13 +25,13 @@
 <main id="main" class="wrap">
   <p class="eyebrow">CODEX &nbsp; / &nbsp; 缓存费用计算器</p>
   <h1>读了缓存，这次能省多少？</h1>
-  <p class="hint">同样输入 10 万个 Token，试着把输出从 1,000 改到 10,000。所有数字只在本地计算，无需登录或填写密钥。</p>
+  <p class="hint">按 2027 年 1 月 1 日报价估算：Pro 新年限时 0.15×，Pro+ 仍为 0.35×。<br>试着把输出从 1,000 改到 10,000。只在本地计算，无需登录。</p>
   <noscript>启用 JavaScript 可以更改用量。下方保留了示例的完整算式。</noscript>
   <div class="sheet" id="sheet" hidden>
     <div class="inputs">
       <div class="row">
         <label>模型<select id="model"><option value="astra">GPT-6.3 Astra</option><option value="astra62">GPT-6.2 Astra</option><option value="sol">GPT-6.2 Sol</option></select></label>
-        <label>分组<select id="group"><option value="25">Pro · 0.25×</option><option value="35">Pro+ · 0.35×</option></select></label>
+        <label>分组<select id="group"><option value="15">Pro · 0.15×</option><option value="35">Pro+ · 0.35×</option></select></label>
       </div>
       <div class="row">
         <label>总输入（含读缓存）<input type="text" inputmode="numeric" id="total" value="100000" maxlength="12"></label>
@@ -51,12 +51,12 @@
   </div>
   <div class="notes">
     <section><h2>为什么读了 90%，费用没少九成？</h2>
-      <p>以 GPT-6.3 Astra 的 Pro 组为例。10 万输入里，9 万读了缓存，1 万按普通输入收费。加上 1,000 个输出 Token，这一笔约为 <b>¥0.039</b>。</p>
-      <p class="math">普通输入 ¥0.020 ＋ 缓存读取 ¥0.009 ＋ 输出 ¥0.010</p>
-      <p>如果输出加到 1 万，光是输出就要 ¥0.10。输入还是那 10 万，整笔变成了 <b>¥0.129</b>。这两笔都是按标价举例。</p>
+      <p>以 GPT-6.3 Astra 的 Pro 组为例。10 万输入里，9 万读了缓存，1 万按普通输入收费。加上 1,000 个输出 Token，这一笔约为 <b>¥0.0234</b>。</p>
+      <p class="math">普通输入 ¥0.012 ＋ 缓存读取 ¥0.0054 ＋ 输出 ¥0.006</p>
+      <p>如果输出加到 1 万，光是输出就要 ¥0.06。输入还是那 10 万，整笔变成了 <b>¥0.0774</b>。这两笔都是按标价举例。</p>
     </section>
     <section><h2>怎么算的</h2>
-      <p>按 <a href="https://api.linktoagi.com/pricing">2026 年 12 月 24 日的模型广场报价</a>估算，单价已含分组倍率。总输入达到 272,000 Token 时，整笔切换到超长文本档。读缓存数量按比例四舍五入到整数。</p>
+      <p>按 <a href="https://api.linktoagi.com/pricing">2027 年 1 月 1 日的模型广场报价</a>估算，单价已含分组倍率。总输入达到 272,000 Token 时，整笔切换到超长文本档。读缓存数量按比例四舍五入到整数。</p>
       <p>只算单次文本请求，假设没有缓存写入、额外工具费或折扣。未校验模型是否接受该长度。具体以<a href="https://api.linktoagi.com/usage-logs/common">使用日志</a>为准。</p>
     </section>
   </div>
@@ -65,6 +65,6 @@
     <div class="actions"><a class="button primary" href="./#trial">查看活动和群号</a><a class="button" href="https://api.linktoagi.com/sign-up">注册 LinkAGI ↗</a><a class="button" href="first-call.html">首次调用指南</a></div>
   </section>
 </main>
-<footer class="wrap footer"><p>LinkAGI 运营方维护 · 2026-12-24</p><nav><a href="gpt-groups.html">分组说明</a><a href="reports.html">历史检测报告</a><a href="cache-cost-en.html" lang="en">English</a></nav></footer>
+<footer class="wrap footer"><p>LinkAGI 运营方维护 · 2027-01-01</p><nav><a href="gpt-groups.html">分组说明</a><a href="reports.html">历史检测报告</a><a href="cache-cost-en.html" lang="en">English</a></nav></footer>
 </body>
 </html>
